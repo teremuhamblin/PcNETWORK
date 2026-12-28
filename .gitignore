@@ -1,0 +1,12 @@
+# Fichiers systeme et temporaires
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+
+# Ne jamais publier de secrets ou de configuration personnelle
+.env
+*.key
+*.pem
+config.local.*

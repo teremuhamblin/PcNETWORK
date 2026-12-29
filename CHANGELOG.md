@@ -3,8 +3,7 @@
 Toutes les modifications notables de **PcNETWORK** sont documentées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
-
+## [1.1.0] - 2026-12-29
 ### Corrigé
 
 - Licence harmonisée avec le fichier `LICENSE` (Mozilla Public License 2.0).
@@ -20,7 +19,6 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - Intégration continue : vérification des liens Markdown internes, ShellCheck et PSScriptAnalyzer.
 
 ## [1.0.0] - 2026-12-29
-
 ### Ajouté
 
 - README principal avec la configuration recommandée en topologie en étoile.

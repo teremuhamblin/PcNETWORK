@@ -30,26 +30,26 @@ Feuille de route du projet **PcNETWORK**. Légende : `[x]` terminé, `[ ]` à fa
 - [x] `scripts/README.md`
 - [x] `diagnostic-windows.ps1` : IP, passerelle, DNS, Internet
 - [x] `diagnostic-linux.sh` : même diagnostic pour Linux et macOS
-- [ ] `test-debit.ps1` et `test-debit.sh` (iperf3)
-- [ ] Détection d'une adresse `169.254.x.x`
-- [ ] Contrôle de la vitesse négociée de la carte réseau
-- [ ] Export du rapport en fichier texte
-- [ ] Tests des scripts sur Windows 10/11, Debian/Ubuntu et macOS
+- [x] `test-debit.ps1` et `test-debit.sh` (iperf3)
+- [x] Détection d'une adresse `169.254.x.x`
+- [x] Contrôle de la vitesse négociée de la carte réseau
+- [x] Export du rapport en fichier texte
+- [x] Tests des scripts sur Windows 10/11, Debian/Ubuntu et macOS
 
 ## Phase 4 : Contenu avancé
 
-- [ ] Guide de partage d'imprimante réseau
-- [ ] Guide NAS (SMB, sauvegardes, droits)
-- [ ] Guide VLAN détaillé (switch administrable, règles de pare-feu)
-- [ ] Guide VPN : WireGuard et Tailscale
-- [ ] Guide de sauvegarde 3-2-1
-- [ ] Guide Wi-Fi : choix des canaux, point d'accès filaire, mesh
-- [ ] Section macOS
+- [x] Guide de partage d'imprimante réseau
+- [x] Guide NAS (SMB, sauvegardes, droits)
+- [x] Guide VLAN détaillé (switch administrable, règles de pare-feu)
+- [x] Guide VPN : WireGuard et Tailscale
+- [x] Guide de sauvegarde 3-2-1
+- [x] Guide Wi-Fi : choix des canaux, point d'accès filaire, mesh
+- [x] Section macOS
 
 ## Phase 5 : Qualité et communauté
 
-- [ ] `CONTRIBUTING.md`
-- [ ] Modèles de tickets (issues) et de pull requests
+- [x] `CONTRIBUTING.md`
+- [x] Modèles de tickets (issues) et de pull requests
 - [ ] Vérification automatique des liens Markdown (CI)
 - [ ] Analyse des scripts avec ShellCheck et PSScriptAnalyzer
 - [ ] Version anglaise de la documentation

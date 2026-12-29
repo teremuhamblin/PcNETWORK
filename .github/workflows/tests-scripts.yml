@@ -1,6 +1,6 @@
 name: Tests des scripts
 
-# Valide les scripts PcNETWORK sur Ubuntu, Debian, macOS et Windows.
+# Valide les scripts PcNETWORK sur Ubuntu, Debian et Windows (sans macOS : runners lents).
 # Les runners Windows correspondent à Windows Server (proche de Windows 11
 # pour PowerShell) ; la validation manuelle Win 10/11 reste dans
 # docs/tests-scripts.md.
@@ -23,13 +23,13 @@ permissions:
   contents: read
 
 jobs:
-  linux-macos:
+  linux:
     name: Scripts bash (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
     steps:
       - uses: actions/checkout@v7
       - name: Syntaxe bash

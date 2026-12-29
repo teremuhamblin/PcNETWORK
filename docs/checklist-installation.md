@@ -1,64 +1,66 @@
-# Checklist d'installation — PcNETWORK
+# Checklist d'installation et inventaire du réseau
 
-À cocher dans l'ordre, le jour où vous branchez le réseau.
+## 1. Inventaire du réseau
 
-## Avant de commencer
+### Équipements
+| Équipement | Marque/modèle | Nom d'hôte | Adresse MAC | IP | VLAN | Emplacement | Garantie |
+|---|---|---|---|---|---|---|---|
+| Box/Modem | | | | | | | |
+| Routeur/Pare-feu | | | | | | | |
+| Switch | | | | | | | |
+| Point d'accès | | | | | | | |
+| NAS | | | | | | | |
+| Imprimante | | | | | | | |
+| PC / Mac | | | | | | | |
 
-- [ ] Compter les appareils filaires (PC fixes, NAS, imprimante) et choisir un switch avec au moins 2 ports de libre
-- [ ] Prévoir un câble Cat6/Cat6A par appareil, plus un câble de secours
-- [ ] Noter le mot de passe administrateur du routeur et le mot de passe Wi-Fi
-- [ ] Sauvegarder les fichiers importants avant de changer les partages
+### Informations générales
+| Élément | Valeur |
+|---|---|
+| Fournisseur d'accès / débit | |
+| IP publique (fixe/dynamique, CGNAT ?) | |
+| Plage DHCP | |
+| Passerelle | |
+| Serveurs DNS | |
+| SSID et bandes | |
+| Emplacement des sauvegardes | |
 
-## Branchement
+Ne stockez jamais les mots de passe dans ce document : utilisez un gestionnaire de mots de passe.
 
-- [ ] Routeur et switch placés dans un endroit ventilé et accessible
-- [ ] Câble Ethernet entre un port LAN du routeur et le switch
-- [ ] Chaque PC fixe branché au switch en Cat6
-- [ ] NAS et imprimante réseau branchés au switch si possible
-- [ ] Étiquettes posées aux deux extrémités de chaque câble
-- [ ] Allumage dans l'ordre : routeur, puis switch, puis PC
+## 2. Checklist
 
-## Configuration du routeur
+### Préparation
+- [ ] Schéma du réseau dessiné (voir `schemas-reseau.md`)
+- [ ] Plan d'adressage IP et VLAN défini
+- [ ] Câbles Ethernet (Cat 5e minimum, Cat 6 recommandé) et matériel PoE prévus
+- [ ] Inventaire rempli
 
-- [ ] Mot de passe administrateur changé
+### Routeur / pare-feu
 - [ ] Firmware à jour
-- [ ] Réseau local en `192.168.10.0/24`, passerelle `192.168.10.1`
-- [ ] DHCP activé, plage `192.168.10.100` à `192.168.10.199`
-- [ ] Réservations DHCP créées pour le NAS, l'imprimante et le serveur (`192.168.10.10` à `192.168.10.99`)
-- [ ] Wi-Fi en WPA3 (ou WPA2-AES), mot de passe long, WPS désactivé
-- [ ] Wi-Fi invité séparé activé si disponible
-- [ ] Administration depuis Internet désactivée, UPnP désactivé si inutile
+- [ ] Mot de passe admin changé
+- [ ] DHCP configuré et réservations pour imprimante, NAS, serveurs
+- [ ] DNS configurés
+- [ ] Règles de pare-feu : refus par défaut entre VLAN
+- [ ] WPS et UPnP désactivés
 
-## Sur chaque PC
+### Switch et Wi-Fi
+- [ ] VLAN créés, trunks et ports access configurés
+- [ ] VLAN de management séparé
+- [ ] Ports inutilisés désactivés
+- [ ] Canaux Wi-Fi choisis, WPA3 ou WPA2/WPA3, SSID invités isolé
 
-- [ ] Adresse IP en automatique (DHCP)
-- [ ] Nom clair donné au PC (ex. `PC-BUREAU`, `PC-SALON`)
-- [ ] Réseau défini en **Privé** (Windows) et découverte du réseau activée
-- [ ] Pare-feu activé, système à jour
-- [ ] Partage limité à un dossier précis, avec compte et mot de passe
-- [ ] SMB1 désactivé
+### Services
+- [ ] NAS : utilisateurs, groupes, droits, SMB1 désactivé
+- [ ] Imprimante : IP fixe, accessible depuis les postes
+- [ ] VPN configuré (WireGuard ou Tailscale), aucun service interne exposé sur Internet
 
-## Tests finaux
+### Sauvegarde et sécurité
+- [ ] Sauvegarde 3-2-1 en place et restauration testée
+- [ ] Mises à jour automatiques activées
+- [ ] Chiffrement des disques (BitLocker, FileVault, LUKS)
+- [ ] Sauvegarde de la configuration du routeur, du switch et du NAS
 
-- [ ] Chaque PC reçoit une adresse en `192.168.10.x`
-- [ ] `ping 192.168.10.1` répond depuis chaque PC
-- [ ] Les PC se voient entre eux (`ping PC-BUREAU`)
-- [ ] Le dossier partagé s'ouvre depuis un autre PC
-- [ ] Débit mesuré avec `iperf3` entre deux PC (environ 900 Mb/s utiles en Gigabit)
-- [ ] Script de diagnostic lancé : `scripts/diagnostic-windows.ps1` (Windows) ou `scripts/diagnostic-linux.sh` (Linux/macOS)
-
-## Inventaire du réseau
-
-À remplir une fois, puis à mettre à jour à chaque ajout d'appareil.
-
-| Appareil | Nom | Adresse IP | Adresse MAC | Port du switch | Câble |
-|---|---|---|---|---|---|
-| Routeur | | 192.168.10.1 | | — | |
-| Switch | | — | — | — | |
-| PC 1 | | | | | |
-| PC 2 | | | | | |
-| PC 3 | | | | | |
-| NAS / serveur | | | | | |
-| Imprimante | | | | | |
-
-> Ne publiez pas cet inventaire rempli dans un dépôt public : il décrit votre réseau domestique (adresses IP et MAC).
+### Validation
+- [ ] `ping` passerelle, DNS et Internet
+- [ ] Test de débit (`test-debit.sh` / `.ps1`)
+- [ ] Isolation des VLAN vérifiée
+- [ ] Inventaire et schémas à jour

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  liens-markdown:
+    name: Liens Markdown internes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier les liens internes
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+          from urllib.parse import unquote, urlparse
+          root = Path('.')
+          errors = []
+          for md in root.rglob('*.md'):
+              if '.git' in md.parts:
+                  continue
+              text = md.read_text(encoding='utf-8')
+              for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', text):
+                  target = target.strip().strip('<>')
+                  if not target or target.startswith(('#', 'mailto:')):
+                      continue
+                  parsed = urlparse(target)
+                  if parsed.scheme in ('http', 'https'):
+                      continue
+                  path = unquote(parsed.path)
+                  if path and not (md.parent / path).exists():
+                      errors.append(f"{md}: lien cassé -> {target}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("Tous les liens Markdown internes sont valides.")
+          PY
+
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyser les scripts bash
+        run: shellcheck scripts/*.sh
+
+  psscriptanalyzer:
+    name: PSScriptAnalyzer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyser les scripts PowerShell
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          $results = Invoke-ScriptAnalyzer -Path scripts -Recurse -Severity Error
+          if ($results) {
+            $results | Format-Table -AutoSize
+            exit 1
+          }
+          Write-Host "Aucune erreur PSScriptAnalyzer."

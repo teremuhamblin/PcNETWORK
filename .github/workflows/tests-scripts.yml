@@ -1,0 +1,95 @@
+name: Tests des scripts
+
+# Valide les scripts PcNETWORK sur Ubuntu, Debian, macOS et Windows.
+# Les runners Windows correspondent à Windows Server (proche de Windows 11
+# pour PowerShell) ; la validation manuelle Win 10/11 reste dans
+# docs/tests-scripts.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/tests-scripts.yml"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - ".github/workflows/tests-scripts.yml"
+  schedule:
+    - cron: "0 6 * * 1" # chaque lundi à 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-macos:
+    name: Scripts bash (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Syntaxe bash
+        run: |
+          for f in scripts/*.sh; do
+            echo "bash -n $f"
+            bash -n "$f"
+          done
+      - name: Diagnostic rapide (passerelle locale)
+        run: bash scripts/check-network.sh 127.0.0.1
+      - name: test-debit sans serveur doit échouer proprement (code 2)
+        run: |
+          set +e
+          bash scripts/test-debit.sh client
+          code=$?
+          if [ "$code" -ne 2 ]; then
+            echo "Code de sortie inattendu : $code (2 attendu, ou 1 si iperf3 absent)"
+            [ "$code" -eq 1 ] || exit 1
+          fi
+
+  debian:
+    name: Scripts bash (Debian)
+    runs-on: ubuntu-latest
+    container: debian:stable
+    steps:
+      - name: Installer les outils réseau
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq iproute2 iputils-ping git ca-certificates
+      - uses: actions/checkout@v7
+      - name: Syntaxe bash
+        run: |
+          for f in scripts/*.sh; do
+            echo "bash -n $f"
+            bash -n "$f"
+          done
+      - name: Diagnostic rapide (passerelle locale)
+        run: bash scripts/check-network.sh 127.0.0.1
+
+  windows:
+    name: Scripts PowerShell (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Analyse syntaxique PowerShell
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem scripts/*.ps1 | ForEach-Object {
+            $tokens = $null; $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              $_.FullName, [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) {
+              Write-Host "[ECHEC] $($_.Name) : $($errors[0].Message)"
+              $failed = $true
+            } else {
+              Write-Host "[OK] $($_.Name)"
+            }
+          }
+          if ($failed) { exit 1 }
+      - name: Diagnostic rapide (passerelle locale)
+        shell: pwsh
+        run: ./scripts/check-network.ps1 -Gateway 127.0.0.1

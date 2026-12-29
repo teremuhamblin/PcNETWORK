@@ -52,12 +52,12 @@ Feuille de route du projet **PcNETWORK**. Légende : `[x]` TERMINÉ, `[ ]` À FA
 - [x] Modèles de tickets (issues) et de pull requests
 - [x] Vérification automatique des liens Markdown internes (CI)
 - [x] Analyse des scripts avec ShellCheck et PSScriptAnalyzer (CI)
-- [-] Version anglaise de la documentation **EN OPTION**
+- [-] **Version anglaise de la documentation - EN OPTION**
 - [x] Fichier `LICENSE` formel (MPL-2.0)
 
 ## Idées futures
 
 - [x] Checklist d'installation avec inventaire du réseau
-- [ ] Glossaire réseau (DHCP, DNS, SMB, VLAN, etc.)
-- [ ] FAQ
-- [ ] Guide pour un petit bureau (plus de 10 postes)
+- [x] Glossaire réseau (DHCP, DNS, SMB, VLAN, etc.)
+- [x] FAQ
+- [x] Guide pour un petit bureau (plus de 10 postes)

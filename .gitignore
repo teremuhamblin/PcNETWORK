@@ -1,13 +1,19 @@
-# Fichiers systeme et temporaires
-scripts/rapports/
+# Fichiers système et temporaires
 .DS_Store
 Thumbs.db
 desktop.ini
 *.tmp
+*.bak
 *.log
+
+# Rapports générés par les scripts (le dossier reste versionné)
+scripts/rapports/*
+!scripts/rapports/.gitkeep
 
 # Ne jamais publier de secrets ou de configuration personnelle
 .env
+.env.*
+!.env.example
 *.key
 *.pem
 config.local.*

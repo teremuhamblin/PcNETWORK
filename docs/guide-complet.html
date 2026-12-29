@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>PcNETWORK — Guide complet imprimable</title>
+<style>
+@page { size: A4; margin: 2cm 1.8cm; @bottom-center { content: "PcNETWORK — Guide complet · page " counter(page); font-size: 9pt; color: #64748b; } }
+body { font-family: Helvetica, Arial, sans-serif; color: #1e293b; line-height: 1.55; font-size: 11pt; }
+h1 { color: #1d4ed8; border-bottom: 3px solid #2563eb; padding-bottom: 6px; page-break-before: always; }
+h1:first-of-type { page-break-before: avoid; }
+h2 { color: #1e40af; margin-top: 1.4em; } h3 { color: #334155; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 10pt; }
+th { background: #2563eb; color: #fff; padding: 6px 8px; text-align: left; }
+td { border: 1px solid #cbd5e1; padding: 5px 8px; }
+tr:nth-child(even) td { background: #f1f5f9; }
+code { background: #f1f5f9; padding: 1px 4px; font-family: Courier, monospace; font-size: 10pt; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; white-space: pre-wrap; }
+pre code { background: transparent; color: inherit; }
+blockquote { border-left: 4px solid #f59e0b; background: #fffbeb; margin: 1em 0; padding: 8px 14px; }
+hr { border: none; border-top: 2px solid #e2e8f0; margin: 2em 0; }
+.cover { text-align: center; padding-top: 22%; }
+.cover .t { font-size: 40pt; color: #1d4ed8; font-weight: bold; }
+.cover .s { font-size: 15pt; color: #475569; }
+@media print { a { color: inherit; text-decoration: none; } }
+</style></head><body>
+<div class="cover"><div class="t">🌐 PcNETWORK</div>
+<p class="s">Le réseau local simple, rapide et sécurisé<br>pour la maison et le petit bureau</p>
+<p><strong>Guide complet imprimable — version 1.1.0</strong><br>29 décembre 2026 · Licence MPL-2.0<br>github.com/teremuhamblin/PcNETWORK</p></div>
+<div align="center">
+
+# 🌐 PcNETWORK
+
+### Le réseau local simple, rapide et sécurisé — pour la maison et le petit bureau
+[](https://github.com/teremuhamblin/PcNETWORK/actions/workflows/ci.yml)
+
+---
+
+[](LICENSE)
+[](docs/README.md)
+
+[](.github/CONTRIBUTING.md)
+[](https://github.com/teremuhamblin/PcNETWORK/commits/main)
+
+---
+
+**🚀 Démarrage rapide** ·
+**📚 Documentation** ·
+**🧭 Guides** ·
+**🛠️ Scripts** ·
+**❓ FAQ** ·
+**🗺️ Roadmap**
+
+<img src="assets/schema-etoile.png" alt="Schéma de la topologie en étoile PcNETWORK" width="720">
+
+</div>
+
+<blockquote>
+<p>💡 <strong>Astuce</strong>
+<strong>Nouveau ici ?</strong> Suivez la checklist d'installation pas à pas, puis lancez le diagnostic pour valider votre réseau en moins d'une minute.</p>
+</blockquote>
+<h2 id="pourquoi-pcnetwork">✨ Pourquoi PcNETWORK ?</h2>
+<table>
+<thead>
+<tr>
+<th>🎯 Objectif</th>
+<th>💡 La réponse PcNETWORK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚡ <strong>Vitesse</strong></td>
+<td>Ethernet Cat6 et switch Gigabit / 2,5 GbE pour les postes fixes</td>
+</tr>
+<tr>
+<td>🛡️ <strong>Sécurité</strong></td>
+<td>WPA3, VPN plutôt que ports ouverts, VLAN pour isoler invités et objets connectés</td>
+</tr>
+<tr>
+<td>🧩 <strong>Simplicité</strong></td>
+<td>Un seul routeur, un plan d'adressage clair, des réservations DHCP</td>
+</tr>
+<tr>
+<td>💾 <strong>Fiabilité</strong></td>
+<td>Sauvegarde 3-2-1, onduleur pour le NAS, rapports de diagnostic</td>
+</tr>
+<tr>
+<td>📖 <strong>Pédagogie</strong></td>
+<td>Guides illustrés, glossaire, FAQ et scripts commentés en français</td>
+</tr>
+</tbody>
+</table>
+<h2 id="configuration-recommandee-en-resume">🚀 Configuration recommandée en résumé</h2>
+<p>Pour une maison ou un petit bureau, la meilleure configuration est une <strong>topologie en étoile</strong> :</p>
+<pre><code class="language-mermaid">flowchart TD
+    NET([🌍 Internet]) --&gt; R[📡 Box / routeur&lt;br/&gt;192.168.10.1]
+    R -. Wi-Fi .-&gt; M[📱 Portables · téléphones · invités]
+    R --&gt; S[🔀 Switch Gigabit / 2,5 GbE]
+    S --&gt; PC1[🖥️ PC 1]
+    S --&gt; PC2[🖥️ PC 2]
+    S --&gt; PC3[🖥️ PC 3]
+    S --&gt; NAS[💾 NAS / serveur de fichiers]
+    S --&gt; IMP[🖨️ Imprimante réseau]
+    style NET fill:#0ea5e9,color:#fff
+    style R fill:#7c3aed,color:#fff
+    style S fill:#059669,color:#fff
+    style NAS fill:#d97706,color:#fff
+</code></pre>
+<h3 id="pourquoi-cette-configuration">🤔 Pourquoi cette configuration ?</h3>
+<ul>
+<li>Le routeur attribue automatiquement les adresses IP avec DHCP.</li>
+<li>Le switch relie les PC entre eux à pleine vitesse, sans passer par Internet pour les échanges locaux.</li>
+<li>Le câble Ethernet est plus stable et plus rapide que le Wi-Fi pour les PC fixes, les jeux, les sauvegardes et les transferts de fichiers.</li>
+<li>Le Wi-Fi reste réservé aux appareils mobiles et aux invités.</li>
+</ul>
+<h2 id="materiel-recommande">🧰 Matériel recommandé</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Recommandation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Routeur / box</td>
+<td>Celui du fournisseur d'accès, ou un routeur Wi-Fi 6/6E/7 si la box est ancienne</td>
+</tr>
+<tr>
+<td>Switch</td>
+<td>8 ou 16 ports Gigabit minimum ; 2,5 GbE si les PC et le NAS le supportent</td>
+</tr>
+<tr>
+<td>Câbles</td>
+<td>Ethernet Cat6 ou Cat6A, longueur adaptée, sans les plier fortement</td>
+</tr>
+<tr>
+<td>PC fixes</td>
+<td>Carte Ethernet Gigabit ou 2,5 GbE</td>
+</tr>
+<tr>
+<td>Wi-Fi</td>
+<td>WPA3 si possible, sinon WPA2-AES ; jamais WEP</td>
+</tr>
+<tr>
+<td>Protection électrique</td>
+<td>Multiprise parafoudre, et onduleur pour le NAS/serveur si les données sont importantes</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>Attention</strong>
+Évitez les anciens hubs : ils partagent la bande passante et sont dépassés. Un switch non administrable suffit pour débuter ; un switch administrable devient utile si vous voulez des VLAN.</p>
+</blockquote>
+<h2 id="plan-dadressage-ip-recommande">🗂️ Plan d'adressage IP recommandé</h2>
+<p>Utilisez un réseau privé simple, par exemple <code>192.168.10.0/24</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Usage</th>
+<th>Adresses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passerelle / routeur</td>
+<td><code>192.168.10.1</code></td>
+</tr>
+<tr>
+<td>Équipements fixes réservés : NAS, imprimante, serveur</td>
+<td><code>192.168.10.10</code> à <code>192.168.10.99</code></td>
+</tr>
+<tr>
+<td>DHCP automatique pour PC et téléphones</td>
+<td><code>192.168.10.100</code> à <code>192.168.10.199</code></td>
+</tr>
+<tr>
+<td>Réserve pour tests ou invités</td>
+<td><code>192.168.10.200</code> à <code>192.168.10.254</code></td>
+</tr>
+</tbody>
+</table>
+<p>Réglages à appliquer sur chaque PC en automatique :</p>
+<ul>
+<li>Adresse IP : automatique (DHCP)</li>
+<li>Masque de sous-réseau : <code>255.255.255.0</code></li>
+<li>Passerelle par défaut : <code>192.168.10.1</code></li>
+<li>DNS : l'adresse du routeur, ou un DNS public comme <code>1.1.1.1</code> et <code>9.9.9.9</code></li>
+</ul>
+<blockquote>
+<p>📝 <strong>Note</strong>
+Dans l'interface du routeur, créez des <strong>réservations DHCP</strong> pour le NAS, l'imprimante et le PC serveur. Ils garderont toujours la même adresse, sans configuration manuelle fragile sur chaque appareil.</p>
+</blockquote>
+<h2 id="installation-pas-a-pas">🔌 Installation pas à pas</h2>
+<ol>
+<li>Placez le routeur et le switch dans un endroit ventilé, accessible, près des arrivées de câbles.</li>
+<li>Branchez un câble Ethernet entre un port LAN du routeur et le switch.</li>
+<li>Branchez chaque PC fixe au switch avec un câble Cat6.</li>
+<li>Branchez le NAS et l'imprimante réseau au switch si possible.</li>
+<li>Allumez le routeur, puis le switch, puis les PC.</li>
+<li>Vérifiez que chaque PC reçoit une adresse en <code>192.168.10.x</code>.</li>
+<li>Nommez les PC clairement : <code>PC-BUREAU</code>, <code>PC-SALON</code>, <code>PC-ATELIER</code>, <code>NAS-MAISON</code>.</li>
+<li>Étiquetez les câbles des deux côtés : cela évite de longues recherches plus tard.</li>
+</ol>
+<h2 id="partage-de-fichiers">📂 Partage de fichiers</h2>
+<h3 id="windows">🪟 Windows</h3>
+<ol>
+<li>Définissez le réseau comme <strong>Privé</strong> dans les paramètres réseau.</li>
+<li>Activez la découverte du réseau et le partage de fichiers uniquement sur le réseau privé.</li>
+<li>Créez un compte utilisateur avec mot de passe sur le PC qui partage.</li>
+<li>Partagez un dossier précis, pas tout le disque.</li>
+<li>Donnez les droits au compte concerné : lecture seule si possible, lecture/écriture seulement si nécessaire.</li>
+<li>N'activez jamais SMB1, ancien et dangereux.</li>
+</ol>
+<p>Accès depuis un autre PC : <code>\\PC-BUREAU\Partage</code> ou <code>\\192.168.10.20\Partage</code>.</p>
+<h3 id="linux">🐧 Linux</h3>
+<ul>
+<li>Pour échanger avec Windows : Samba (SMB).</li>
+<li>Entre machines Linux : SSH/SFTP pour la simplicité, NFS pour un serveur de fichiers permanent.</li>
+<li>Protégez SSH avec une clé, et désactivez la connexion par mot de passe si vous savez gérer les clés.</li>
+</ul>
+<h2 id="securite-indispensable">🛡️ Sécurité indispensable</h2>
+<ul>
+<li>Changez le mot de passe administrateur du routeur.</li>
+<li>Mettez à jour le firmware du routeur, du switch administrable et du NAS.</li>
+<li>Wi-Fi : WPA3 ou WPA2-AES, mot de passe long et unique, WPS désactivé.</li>
+<li>Créez un Wi-Fi invité séparé si le routeur le permet.</li>
+<li>Désactivez l'administration du routeur depuis Internet.</li>
+<li>Désactivez UPnP si vous n'en avez pas besoin ; n'ouvrez aucun port vers un PC sans raison précise.</li>
+<li>Pour accéder au réseau depuis l'extérieur, préférez un VPN comme WireGuard ou Tailscale plutôt qu'une redirection de port.</li>
+<li>Activez le pare-feu sur chaque PC et gardez le système à jour.</li>
+<li>Sauvegardez selon la règle 3-2-1 : 3 copies, 2 supports différents, 1 copie hors site ou dans le cloud.</li>
+</ul>
+<h2 id="option-avancee-vlan">🧱 Option avancée : VLAN</h2>
+<p>Avec un switch administrable et un routeur compatible, séparez :</p>
+<table>
+<thead>
+<tr>
+<th>VLAN</th>
+<th>Usage</th>
+<th>Sous-réseau d'exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>PC de confiance et NAS</td>
+<td><code>192.168.10.0/24</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Objets connectés, caméras et imprimantes</td>
+<td><code>192.168.20.0/24</code></td>
+</tr>
+<tr>
+<td>30</td>
+<td>Invités</td>
+<td><code>192.168.30.0/24</code></td>
+</tr>
+<tr>
+<td>40</td>
+<td>Serveurs / laboratoire</td>
+<td><code>192.168.40.0/24</code></td>
+</tr>
+<tr>
+<td>99</td>
+<td>Administration des équipements réseau</td>
+<td><code>192.168.99.0/24</code></td>
+</tr>
+</tbody>
+</table>
+<p>Les objets connectés et les invités ne doivent pas pouvoir atteindre les PC ni le NAS, sauf règle explicite.</p>
+<h2 id="tests-a-faire-apres-installation">✅ Tests à faire après installation</h2>
+<p>Sur Windows :</p>
+<pre><code class="language-powershell">ipconfig
+ping 192.168.10.1
+ping PC-BUREAU
+</code></pre>
+<p>Sur Linux ou macOS :</p>
+<pre><code class="language-bash">ip a        # Linux
+ifconfig    # macOS / anciens systèmes
+ping 192.168.10.1
+ping PC-BUREAU
+</code></pre>
+<p>Pour mesurer le débit réel entre deux PC, utilisez <code>iperf3</code> : un PC en serveur, l'autre en client. En Gigabit filaire, on obtient généralement environ 900 Mb/s utiles ; en 2,5 GbE, environ 2,3 Gb/s.</p>
+<p>Des scripts de diagnostic sont fournis dans <code>scripts/</code>.</p>
+<h2 id="depannage-rapide">🩺 Dépannage rapide</h2>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Vérifications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pas d'adresse IP ou adresse <code>169.254.x.x</code></td>
+<td>Câble, port du switch, DHCP activé sur le routeur, redémarrage de la carte réseau</td>
+</tr>
+<tr>
+<td>Internet OK mais PC invisibles</td>
+<td>Réseau défini en Privé, découverte activée, pare-feu, même sous-réseau</td>
+</tr>
+<tr>
+<td>Partage refusé</td>
+<td>Compte et mot de passe, droits du partage et droits du dossier, horloge des PC synchronisée</td>
+</tr>
+<tr>
+<td>Débit faible</td>
+<td>Câble Cat5 ancien, port négocié en 100 Mb/s, Wi-Fi saturé, disque lent, test avec iperf3</td>
+</tr>
+<tr>
+<td>Conflit d'adresse IP</td>
+<td>Deux appareils en IP fixe identique ; revenir au DHCP + réservations</td>
+</tr>
+<tr>
+<td>Wi-Fi instable</td>
+<td>Canal moins chargé, bande 5/6 GHz près du routeur, point d'accès filaire plutôt que répéteur</td>
+</tr>
+</tbody>
+</table>
+<h2 id="documentation-du-projet">📚 Documentation du projet</h2>
+<table>
+<thead>
+<tr>
+<th>🧭 Parcours</th>
+<th>📄 Document</th>
+<th>🎯 Pour quoi faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🚀 Démarrer</td>
+<td>Checklist d'installation</td>
+<td>Brancher et configurer sans rien oublier</td>
+</tr>
+<tr>
+<td>🏗️ Comprendre</td>
+<td>Architecture</td>
+<td>Topologie, matériel et plan d'adressage</td>
+</tr>
+<tr>
+<td>🪟 Windows</td>
+<td>Configuration Windows</td>
+<td>Réseau privé et partage SMB</td>
+</tr>
+<tr>
+<td>🐧 Linux</td>
+<td>Configuration Linux</td>
+<td>Samba, SSH/SFTP, NFS</td>
+</tr>
+<tr>
+<td>🍎 macOS</td>
+<td>Section macOS</td>
+<td>SMB, Time Machine, imprimante</td>
+</tr>
+<tr>
+<td>🖨️ Imprimante</td>
+<td>Guide imprimante réseau</td>
+<td>IPP, AirPrint, CUPS</td>
+</tr>
+<tr>
+<td>💾 NAS</td>
+<td>Guide NAS</td>
+<td>Droits, snapshots, sauvegardes</td>
+</tr>
+<tr>
+<td>🧱 VLAN</td>
+<td>Guide VLAN</td>
+<td>Segmentation et pare-feu</td>
+</tr>
+<tr>
+<td>🔐 VPN</td>
+<td>Guide VPN</td>
+<td>WireGuard et Tailscale</td>
+</tr>
+<tr>
+<td>🛟 Sauvegarde</td>
+<td>Guide 3-2-1</td>
+<td>Ne plus jamais perdre un fichier</td>
+</tr>
+<tr>
+<td>📶 Wi-Fi</td>
+<td>Guide Wi-Fi</td>
+<td>Canaux, points d'accès, mesh</td>
+</tr>
+<tr>
+<td>🏢 Bureau</td>
+<td>Guide petit bureau</td>
+<td>10 postes et plus</td>
+</tr>
+<tr>
+<td>🛡️ Sécurité</td>
+<td>Sécurité</td>
+<td>Le minimum indispensable</td>
+</tr>
+<tr>
+<td>🩺 Dépannage</td>
+<td>Dépannage</td>
+<td>Diagnostic méthodique</td>
+</tr>
+<tr>
+<td>🖼️ Schémas</td>
+<td>Schémas réseau</td>
+<td>Étoile et VLAN en images</td>
+</tr>
+<tr>
+<td>📖 Référence</td>
+<td>Glossaire · FAQ · Structure du dépôt</td>
+<td>Vocabulaire et réponses rapides</td>
+</tr>
+<tr>
+<td>🛠️ Outils</td>
+<td>Scripts de diagnostic · Tests des scripts</td>
+<td>Vérifier et mesurer</td>
+</tr>
+<tr>
+<td>🤝 Communauté</td>
+<td>Contribuer · Code de conduite · Roadmap · Changelog</td>
+<td>Participer au projet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="licence">⚖️ Licence</h2>
+<p>Ce projet est publié sous licence Mozilla Public License 2.0.</p>
+<hr />
+<div align="center">
+
+**🌐 PcNETWORK** — conçu pour durer, documenté pour être partagé.
+
+⭐ Si ce guide vous a aidé, une étoile sur le dépôt fait toujours plaisir !
+
+</div>
+
+<hr />
+<h1 id="checklist-dinstallation-et-inventaire-du-reseau">✅ Checklist d'installation et inventaire du réseau</h1>
+<h2 id="1-inventaire-du-reseau">📋 1. Inventaire du réseau</h2>
+<h3 id="equipements">Équipements</h3>
+<table>
+<thead>
+<tr>
+<th>Équipement</th>
+<th>Marque/modèle</th>
+<th>Nom d'hôte</th>
+<th>Adresse MAC</th>
+<th>IP</th>
+<th>VLAN</th>
+<th>Emplacement</th>
+<th>Garantie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Box/Modem</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Routeur/Pare-feu</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Switch</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Point d'accès</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NAS</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Imprimante</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PC / Mac</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="informations-generales">Informations générales</h3>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fournisseur d'accès / débit</td>
+<td></td>
+</tr>
+<tr>
+<td>IP publique (fixe/dynamique, CGNAT ?)</td>
+<td></td>
+</tr>
+<tr>
+<td>Plage DHCP</td>
+<td></td>
+</tr>
+<tr>
+<td>Passerelle</td>
+<td></td>
+</tr>
+<tr>
+<td>Serveurs DNS</td>
+<td></td>
+</tr>
+<tr>
+<td>SSID et bandes</td>
+<td></td>
+</tr>
+<tr>
+<td>Emplacement des sauvegardes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Ne stockez jamais les mots de passe dans ce document : utilisez un gestionnaire de mots de passe.</p>
+<h2 id="2-checklist">2. Checklist</h2>
+<h3 id="preparation">🔌 Préparation</h3>
+<ul>
+<li>[ ] Schéma du réseau dessiné (voir <code>schemas-reseau.md</code>)</li>
+<li>[ ] Plan d'adressage IP et VLAN défini</li>
+<li>[ ] Câbles Ethernet (Cat 5e minimum, Cat 6 recommandé) et matériel PoE prévus</li>
+<li>[ ] Inventaire rempli</li>
+</ul>
+<h3 id="routeur-pare-feu">🛡️ Routeur / pare-feu</h3>
+<ul>
+<li>[ ] Firmware à jour</li>
+<li>[ ] Mot de passe admin changé</li>
+<li>[ ] DHCP configuré et réservations pour imprimante, NAS, serveurs</li>
+<li>[ ] DNS configurés</li>
+<li>[ ] Règles de pare-feu : refus par défaut entre VLAN</li>
+<li>[ ] WPS et UPnP désactivés</li>
+</ul>
+<h3 id="switch-et-wi-fi">📶 Switch et Wi-Fi</h3>
+<ul>
+<li>[ ] VLAN créés, trunks et ports access configurés</li>
+<li>[ ] VLAN de management séparé</li>
+<li>[ ] Ports inutilisés désactivés</li>
+<li>[ ] Canaux Wi-Fi choisis, WPA3 ou WPA2/WPA3, SSID invités isolé</li>
+</ul>
+<h3 id="services">🧩 Services</h3>
+<ul>
+<li>[ ] NAS : utilisateurs, groupes, droits, SMB1 désactivé</li>
+<li>[ ] Imprimante : IP fixe, accessible depuis les postes</li>
+<li>[ ] VPN configuré (WireGuard ou Tailscale), aucun service interne exposé sur Internet</li>
+</ul>
+<h3 id="sauvegarde-et-securite">🛡️ Sauvegarde et sécurité</h3>
+<ul>
+<li>[ ] Sauvegarde 3-2-1 en place et restauration testée</li>
+<li>[ ] Mises à jour automatiques activées</li>
+<li>[ ] Chiffrement des disques (BitLocker, FileVault, LUKS)</li>
+<li>[ ] Sauvegarde de la configuration du routeur, du switch et du NAS</li>
+</ul>
+<h3 id="validation">Validation</h3>
+<ul>
+<li>[ ] <code>ping</code> passerelle, DNS et Internet</li>
+<li>[ ] Test de débit (<code>test-debit.sh</code> / <code>.ps1</code>)</li>
+<li>[ ] Isolation des VLAN vérifiée</li>
+<li>[ ] Inventaire et schémas à jour</li>
+</ul>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="architecture-recommandee">🏗️ Architecture recommandée</h1>
+<h2 id="principe">🏗️ Principe</h2>
+<p>Un seul routeur joue le rôle de passerelle Internet, serveur DHCP et point d'accès Wi-Fi. Un switch central relie les équipements filaires. Tous les PC sont dans le même sous-réseau privé, par exemple <code>192.168.10.0/24</code>.</p>
+<pre><code class="language-text">Internet ── Routeur 192.168.10.1 ── Switch ── PC / NAS / imprimante
+                    │
+                    └── Wi-Fi : portables, téléphones, invités
+</code></pre>
+<h2 id="choix-importants">⚖️ Choix importants</h2>
+<ul>
+<li><strong>Filaire d'abord</strong> pour les PC fixes : débit stable, faible latence, pas d'interférences.</li>
+<li><strong>Un seul DHCP</strong> sur le réseau : celui du routeur principal. Un second routeur doit être en mode point d'accès, sinon vous créez un double NAT et des partages compliqués.</li>
+<li><strong>Réservations DHCP</strong> pour NAS, imprimante et serveur.</li>
+<li><strong>Wi-Fi invité</strong> séparé du réseau principal.</li>
+<li><strong>VLAN</strong> seulement si le matériel le permet et si vous voulez isoler objets connectés, caméras ou invités.</li>
+</ul>
+<h2 id="dimensionnement">Dimensionnement</h2>
+<p>Comptez le nombre de ports du switch : PC + NAS + imprimante + liaison routeur + 2 ports libres minimum. Pour 4 PC, un switch 8 ports suffit ; pour une maison câblée, 16 ports évitent de le remplacer trop vite.</p>
+<p>Le Gigabit convient à la plupart des usages. Le 2,5 GbE vaut le coup si vous transférez souvent de gros fichiers vers un NAS rapide ou si plusieurs PC sauvegardent en même temps.</p>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="configuration-windows">🪟 Configuration Windows</h1>
+<h2 id="reseau-prive">Réseau privé</h2>
+<p>Paramètres → Réseau et Internet → Ethernet ou Wi-Fi → type de profil réseau : <strong>Privé</strong>. Sur un réseau public, Windows bloque la découverte et les partages, ce qui est normal hors de chez vous.</p>
+<h2 id="adresse-ip-automatique">Adresse IP automatique</h2>
+<p>Laissez IPv4 en automatique (DHCP). Vérifiez avec :</p>
+<pre><code class="language-powershell">ipconfig /all
+</code></pre>
+<p>Vous devez voir une adresse du type <code>192.168.10.x</code>, une passerelle <code>192.168.10.1</code> et un serveur DHCP.</p>
+<h2 id="partager-un-dossier">📂 Partager un dossier</h2>
+<ol>
+<li>Créez un dossier dédié, par exemple <code>C:\Partage</code>.</li>
+<li>Clic droit → Propriétés → Partage → Partage avancé.</li>
+<li>Cochez « Partager ce dossier » et choisissez un nom simple, sans espaces si possible.</li>
+<li>Autorisations : ajoutez le compte de la personne, en lecture ou lecture/écriture selon le besoin.</li>
+<li>Vérifiez aussi l'onglet Sécurité : les droits effectifs sont l'intersection des droits de partage et des droits du dossier.</li>
+</ol>
+<p>Évitez le partage « Tout le monde » en écriture. N'activez pas SMB1.</p>
+<h2 id="acceder-a-un-partage">📂 Accéder à un partage</h2>
+<p>Dans l'Explorateur de fichiers :</p>
+<pre><code class="language-text">\\NOM-DU-PC\Partage
+\\192.168.10.20\Partage
+</code></pre>
+<p>Vous pouvez ensuite connecter un lecteur réseau pour retrouver le dossier facilement.</p>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="configuration-linux">🐧 Configuration Linux</h1>
+<h2 id="verifier-le-reseau">Vérifier le réseau</h2>
+<pre><code class="language-bash">ip a
+ip route
+ping 192.168.10.1
+</code></pre>
+<p>L'interface doit avoir une adresse <code>192.168.10.x/24</code> et une route par défaut via <code>192.168.10.1</code>.</p>
+<h2 id="partager-avec-windows-samba">📂 Partager avec Windows : Samba</h2>
+<p>Installez Samba depuis les dépôts de votre distribution, créez un utilisateur Samba avec <code>smbpasswd</code>, puis déclarez un partage limité à un dossier précis dans <code>/etc/samba/smb.conf</code>. Redémarrez le service et autorisez SMB dans le pare-feu uniquement depuis le réseau local.</p>
+<h2 id="partager-entre-linux">📂 Partager entre Linux</h2>
+<ul>
+<li><strong>SFTP/SSH</strong> : le plus simple et chiffré, idéal pour transférer des fichiers ponctuellement.</li>
+<li><strong>NFS</strong> : adapté à un serveur de fichiers permanent, à réserver au réseau local de confiance.</li>
+<li><strong>Syncthing</strong> : synchronisation automatique entre PC, sans serveur central.</li>
+</ul>
+<h2 id="bonnes-pratiques">✨ Bonnes pratiques</h2>
+<ul>
+<li>Mises à jour automatiques de sécurité.</li>
+<li>Pare-feu actif, ports ouverts seulement pour les services utilisés.</li>
+<li>SSH par clé, pas de mot de passe root à distance.</li>
+<li>Nom de machine clair et unique sur le réseau.</li>
+</ul>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="guide-de-partage-dimprimante-reseau">🖨️ Guide de partage d'imprimante réseau</h1>
+<h2 id="1-choisir-la-methode">▶️ 1. Choisir la méthode</h2>
+<ul>
+<li><strong>Impression directe (IP/Wi-Fi/Ethernet)</strong> : l'imprimante a sa propre IP. Méthode la plus fiable.</li>
+<li><strong>Partage via un PC (SMB)</strong> : le PC hôte doit rester allumé.</li>
+<li><strong>Serveur d'impression (CUPS, NAS, Raspberry Pi)</strong> : idéal pour imprimantes USB anciennes.</li>
+</ul>
+<h2 id="2-preparation">🔌 2. Préparation</h2>
+<ol>
+<li>Connecter l'imprimante (Ethernet de préférence).</li>
+<li>Lui réserver une adresse stable par <strong>réservation DHCP</strong> sur le routeur (par adresse MAC), dans la plage des équipements fixes, ex. <code>192.168.10.50</code>.</li>
+<li>Noter le nom d'hôte et l'IP ; tester via <code>http://192.168.10.50</code> (interface web).</li>
+</ol>
+<h2 id="3-windows">🪟 3. Windows</h2>
+<ol>
+<li>Paramètres &gt; Bluetooth et appareils &gt; Imprimantes et scanners &gt; Ajouter.</li>
+<li>Si non détectée : « Ajouter manuellement » &gt; « Ajouter avec une adresse TCP/IP ».</li>
+<li>Port : Standard TCP/IP, entrer l'IP. Installer le pilote constructeur.</li>
+<li>Pour partager depuis un PC : Propriétés de l'imprimante &gt; Partage &gt; « Partager cette imprimante ». Les autres se connectent via <code>\\NOM-PC\Imprimante</code>.</li>
+</ol>
+<h2 id="4-linux-cups">🐧 4. Linux (CUPS)</h2>
+<pre><code class="language-bash">sudo apt install cups
+sudo usermod -aG lpadmin $USER
+# Interface : http://localhost:631  &gt; Administration &gt; Ajouter une imprimante
+</code></pre>
+<p>Protocoles courants : <code>ipp://IP/ipp/print</code>, <code>socket://IP:9100</code>.</p>
+<h2 id="5-macos">🍎 5. macOS</h2>
+<p>Voir la section macOS : Réglages Système &gt; Imprimantes &gt; ajouter par IP (IPP / AirPrint).</p>
+<h2 id="6-smartphones">📱 6. Smartphones</h2>
+<ul>
+<li>AirPrint (iOS/macOS) et Mopria / Service d'impression par défaut (Android) fonctionnent si l'imprimante est sur le même réseau/VLAN (mDNS autorisé).</li>
+</ul>
+<h2 id="7-depannage">🧪 7. Dépannage</h2>
+<ul>
+<li>Imprimante introuvable : vérifier même sous-réseau, pare-feu, mDNS/Bonjour entre VLAN.</li>
+<li>Travaux bloqués : redémarrer le spouleur d'impression depuis un terminal administrateur (<code>net stop spooler</code> puis <code>net start spooler</code>).</li>
+<li>Port 9100 (RAW), 631 (IPP), 515 (LPD) : à ouvrir si VLAN séparé.</li>
+</ul>
+<h2 id="8-securite">🛡️ 8. Sécurité</h2>
+<p>Changer le mot de passe admin, désactiver WPS/protocoles inutiles (Telnet, FTP), mettre à jour le firmware, isoler dans un VLAN « IoT/Imprimantes ».</p>
+<hr />
+<div align="center">
+
+⬅️ Documentation · 📚 Sommaire · 🏠 Accueil · 💾 NAS ➡️
+
+</div>
+
+<hr />
+<h1 id="guide-nas-smb-sauvegardes-droits">💾 Guide NAS (SMB, sauvegardes, droits)</h1>
+<h2 id="1-concepts">🏗️ 1. Concepts</h2>
+<ul>
+<li><strong>SMB/CIFS</strong> : protocole de partage de fichiers Windows/macOS/Linux. Utiliser SMB 3 minimum, désactiver SMB1.</li>
+<li><strong>Volume / dossier partagé / utilisateur / groupe</strong> : la base de l'organisation.</li>
+</ul>
+<h2 id="2-installation">🔌 2. Installation</h2>
+<ol>
+<li>Installer les disques, créer un RAID (RAID 1 ou 5/6 ; SHR chez Synology). <strong>RAID n'est pas une sauvegarde.</strong></li>
+<li>Système de fichiers : Btrfs ou ZFS (snapshots, intégrité) ou ext4.</li>
+<li>Adresse stable par réservation DHCP (ex. <code>192.168.10.10</code>), nom d'hôte clair (<code>NAS-MAISON</code>), mises à jour automatiques.</li>
+</ol>
+<h2 id="3-structure-type">🗂️ 3. Structure type</h2>
+<pre><code>/Partage
+  /Commun      (lecture/écriture : tous)
+  /Famille     (groupe famille)
+  /Documents-&lt;user&gt; (privé)
+  /Backups     (machines clientes, Time Machine)
+  /Media       (lecture seule pour la plupart)
+</code></pre>
+<h2 id="4-droits">4. Droits</h2>
+<ul>
+<li>Un compte par personne, jamais de compte admin au quotidien.</li>
+<li>Créer des <strong>groupes</strong> et attribuer les droits aux groupes.</li>
+<li>Principe du moindre privilège : lecture seule par défaut.</li>
+<li>Désactiver l'accès invité. Activer la corbeille réseau.</li>
+<li>Linux/ACL : <code>chmod</code>, <code>chown</code>, <code>setfacl</code> ; Windows : onglet Sécurité NTFS + permissions de partage.</li>
+</ul>
+<h2 id="5-acces-aux-partages">📂 5. Accès aux partages</h2>
+<ul>
+<li>Windows : <code>\\NAS-MAISON\Commun</code> ; lecteur réseau persistant.</li>
+<li>macOS : Finder &gt; Aller &gt; Se connecter au serveur &gt; <code>smb://NAS-MAISON/Commun</code>.</li>
+<li>Linux : <code>sudo mount -t cifs //NAS-MAISON/Commun /mnt/nas -o username=moi,vers=3.0</code> (le mot de passe est demandé ; ne le mettez jamais en clair dans une commande ou un script).</li>
+</ul>
+<h2 id="6-exemple-samba-linux">🐧 6. Exemple Samba (Linux)</h2>
+<pre><code class="language-ini">[global]
+  server min protocol = SMB3
+
+[Commun]
+  path = /srv/commun
+  valid users = @famille
+  read only = no
+  create mask = 0660
+  directory mask = 0770
+</code></pre>
+<p><code>sudo smbpasswd -a utilisateur &amp;&amp; sudo systemctl restart smbd</code></p>
+<h2 id="7-sauvegardes">🛟 7. Sauvegardes</h2>
+<ul>
+<li><strong>Snapshots</strong> planifiés (quotidiens, conservation 30 j).</li>
+<li>Sauvegarde du NAS vers un disque USB externe + un cloud chiffré (voir guide 3-2-1).</li>
+<li>Sauvegarde des postes vers le NAS (Windows File History, Time Machine, restic/Borg).</li>
+<li>Tester régulièrement une restauration.</li>
+</ul>
+<h2 id="8-securite_1">🛡️ 8. Sécurité</h2>
+<p>2FA sur l'admin, ne pas exposer le NAS sur Internet (passer par VPN), alertes e-mail SMART, onduleur (UPS).</p>
+<hr />
+<div align="center">
+
+⬅️ 🖨️ Imprimante · 📚 Sommaire · 🏠 Accueil · 🧱 VLAN ➡️
+
+</div>
+
+<hr />
+<h1 id="guide-vlan-detaille-switch-administrable-regles-de-pare-feu">🧱 Guide VLAN détaillé (switch administrable, règles de pare-feu)</h1>
+<h2 id="1-pourquoi">🏗️ 1. Pourquoi</h2>
+<p>Segmenter le réseau : limiter la propagation d'une compromission, isoler IoT/invités, réduire le broadcast.</p>
+<h2 id="2-plan-dadressage-exemple">🗂️ 2. Plan d'adressage exemple</h2>
+<table>
+<thead>
+<tr>
+<th>VLAN</th>
+<th>Nom</th>
+<th>Sous-réseau</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>LAN</td>
+<td>192.168.10.0/24</td>
+<td>PC, NAS</td>
+</tr>
+<tr>
+<td>20</td>
+<td>IoT</td>
+<td>192.168.20.0/24</td>
+<td>TV, caméras, imprimantes</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Invités</td>
+<td>192.168.30.0/24</td>
+<td>Wi-Fi invités</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Serveurs/Lab</td>
+<td>192.168.40.0/24</td>
+<td>Services</td>
+</tr>
+<tr>
+<td>99</td>
+<td>Management</td>
+<td>192.168.99.0/24</td>
+<td>Switchs, AP</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-concepts">🏗️ 3. Concepts</h2>
+<ul>
+<li><strong>Access (untagged)</strong> : port pour un appareil, appartient à un VLAN.</li>
+<li><strong>Trunk (tagged, 802.1Q)</strong> : lien portant plusieurs VLAN (switch↔routeur, switch↔AP).</li>
+<li><strong>PVID / VLAN natif</strong> : VLAN des trames non taguées ; éviter d'utiliser VLAN 1.</li>
+</ul>
+<h2 id="4-configuration-switch-generique">4. Configuration switch (générique)</h2>
+<ol>
+<li>Créer les VLAN 10, 20, 30, 40, 99.</li>
+<li>Port vers routeur/pare-feu : trunk, tagged 10,20,30,40,99.</li>
+<li>Port vers AP Wi-Fi : trunk (management untagged 99, SSID tagged 10/20/30).</li>
+<li>Ports PC : access VLAN 10 ; imprimante : access 20.</li>
+<li>Changer le VLAN de management, désactiver ports inutilisés.</li>
+</ol>
+<p>Exemple Cisco-like :</p>
+<pre><code>vlan 20
+ name IoT
+interface gi1/0/5
+ switchport mode access
+ switchport access vlan 20
+interface gi1/0/24
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,99
+</code></pre>
+<h2 id="5-routeur-pare-feu">🛡️ 5. Routeur / pare-feu</h2>
+<p>Créer une sous-interface par VLAN (ex. <code>eth0.20</code>), activer un serveur DHCP par VLAN, DNS local.</p>
+<h2 id="6-regles-de-pare-feu-politique-refuser-par-defaut-inter-vlan">🛡️ 6. Règles de pare-feu (politique : refuser par défaut inter-VLAN)</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Destination</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LAN (10)</td>
+<td>Tous</td>
+<td>Autoriser</td>
+</tr>
+<tr>
+<td>IoT (20)</td>
+<td>WAN</td>
+<td>Autoriser</td>
+</tr>
+<tr>
+<td>IoT (20)</td>
+<td>LAN (10)</td>
+<td>Bloquer</td>
+</tr>
+<tr>
+<td>LAN (10)</td>
+<td>Imprimante (IoT) ports 631, 9100</td>
+<td>Autoriser</td>
+</tr>
+<tr>
+<td>Invités (30)</td>
+<td>WAN seul (DNS+80/443)</td>
+<td>Autoriser</td>
+</tr>
+<tr>
+<td>Invités (30)</td>
+<td>RFC1918 (privé)</td>
+<td>Bloquer</td>
+</tr>
+<tr>
+<td>Tous</td>
+<td>Management (99)</td>
+<td>Bloquer sauf admin PC</td>
+</tr>
+<tr>
+<td>Autorisez en tête les réponses aux connexions déjà établies (« established/related »), puis appliquez les règles ci-dessus ; tout le reste inter-VLAN est refusé.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Alias RFC1918 : 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.</p>
+<h2 id="7-mdns-airprint-chromecast">7. mDNS / AirPrint / Chromecast</h2>
+<p>Les VLAN coupent le multicast. Activer un <strong>repeater mDNS / Avahi</strong> entre LAN et IoT, avec règles limitées.</p>
+<h2 id="8-tests">🧪 8. Tests</h2>
+<p><code>ping</code>, <code>traceroute</code>, <code>nmap -sn 192.168.20.0/24</code> depuis chaque VLAN ; vérifier que Invités ne joint pas le LAN.</p>
+<h2 id="9-pieges">⚠️ 9. Pièges</h2>
+<ul>
+<li>Oublier de tagger le VLAN sur le trunk.</li>
+<li>Se couper l'accès au switch en modifiant le VLAN de management : garder un accès console.</li>
+<li>Sauvegarder la config avant modification.</li>
+</ul>
+<hr />
+<div align="center">
+
+⬅️ 💾 NAS · 📚 Sommaire · 🏠 Accueil · 🔐 VPN ➡️
+
+</div>
+
+<hr />
+<h1 id="guide-vpn-wireguard-et-tailscale">🔐 Guide VPN : WireGuard et Tailscale</h1>
+<h2 id="1-comparatif">⚖️ 1. Comparatif</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>WireGuard</th>
+<th>Tailscale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nature</td>
+<td>Protocole VPN rapide, minimaliste</td>
+<td>Réseau maillé basé sur WireGuard</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>Manuelle (clés, IP)</td>
+<td>Quasi automatique (SSO)</td>
+</tr>
+<tr>
+<td>Port ouvert nécessaire</td>
+<td>Oui (UDP 51820)</td>
+<td>Non (traversée NAT)</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>Total, auto-hébergé</td>
+<td>Plan de contrôle SaaS (Headscale en alternative)</td>
+</tr>
+<tr>
+<td>Usage</td>
+<td>Accès domicile, site à site</td>
+<td>Accès rapide multi-appareils</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-wireguard-serveur-linux">🔐 2. WireGuard : serveur Linux</h2>
+<pre><code class="language-bash">sudo apt install wireguard
+umask 077
+wg genkey | tee server.key | wg pubkey &gt; server.pub
+</code></pre>
+<p><code>/etc/wireguard/wg0.conf</code> :</p>
+<pre><code class="language-ini">[Interface]
+Address = 10.8.0.1/24
+ListenPort = 51820
+PrivateKey = &lt;clé_privée_serveur&gt;
+PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+[Peer]
+PublicKey = &lt;clé_publique_client&gt;
+AllowedIPs = 10.8.0.2/32
+</code></pre>
+<p>Activer le routage : <code>net.ipv4.ip_forward=1</code> dans un fichier de <code>/etc/sysctl.d/</code>, puis <code>sudo sysctl --system</code>. Remplacez <code>eth0</code> par le nom réel de l'interface vers Internet (<code>ip route</code>), et notez que les règles <code>iptables</code> ci-dessus peuvent devoir être adaptées si votre système utilise nftables.</p>
+<pre><code class="language-bash">sudo systemctl enable --now wg-quick@wg0
+</code></pre>
+<h2 id="3-client">📱 3. Client</h2>
+<pre><code class="language-ini">[Interface]
+Address = 10.8.0.2/24
+PrivateKey = &lt;clé_privée_client&gt;
+DNS = 192.168.10.1
+
+[Peer]
+PublicKey = &lt;clé_publique_serveur&gt;
+Endpoint = ton.domaine.tld:51820
+AllowedIPs = 192.168.10.0/24, 10.8.0.0/24   # split tunnel
+# 0.0.0.0/0 pour tout le trafic
+PersistentKeepalive = 25
+</code></pre>
+<p>Box/routeur : rediriger UDP 51820 vers le serveur. Prévoir DNS dynamique si IP changeante. Attention au CGNAT (pas de redirection possible) : utiliser Tailscale.</p>
+<h2 id="4-tailscale">🔐 4. Tailscale</h2>
+<ol>
+<li>Installer Tailscale depuis le paquet officiel de votre distribution ou le site de l'éditeur. Si vous utilisez le script d'installation officiel, téléchargez-le et relisez-le avant de l'exécuter plutôt que de le passer directement à un shell. Puis : <code>sudo tailscale up</code>.</li>
+<li>Se connecter avec un compte (Google, Microsoft, GitHub…).</li>
+<li>Chaque appareil reçoit une IP <code>100.x.y.z</code> et un nom MagicDNS.</li>
+<li><strong>Subnet router</strong> (accéder à tout le LAN) :</li>
+</ol>
+<pre><code class="language-bash">sudo tailscale up --advertise-routes=192.168.10.0/24
+</code></pre>
+<p>Puis approuver la route dans la console d'administration.
+5. <strong>Exit node</strong> : <code>sudo tailscale up --advertise-exit-node</code> (et l'approuver).
+6. ACL : restreindre qui accède à quoi dans la console.</p>
+<h2 id="5-bonnes-pratiques">✨ 5. Bonnes pratiques</h2>
+<ul>
+<li>Ne jamais exposer SMB/RDP sur Internet : passer par le VPN.</li>
+<li>Clés privées jamais partagées ; un peer par appareil.</li>
+<li>Révoquer les appareils perdus.</li>
+<li>Pare-feu : n'autoriser le VPN que vers les VLAN nécessaires.</li>
+</ul>
+<h2 id="6-depannage">🧪 6. Dépannage</h2>
+<p><code>sudo wg show</code>, <code>tailscale status</code>, <code>tailscale netcheck</code>. Vérifier MTU (1420 par défaut WireGuard), horloge, redirection de port.</p>
+<hr />
+<div align="center">
+
+⬅️ 🧱 VLAN · 📚 Sommaire · 🏠 Accueil · 🛟 Sauvegarde 3-2-1 ➡️
+
+</div>
+
+<hr />
+<h1 id="guide-de-sauvegarde-3-2-1">🛟 Guide de sauvegarde 3-2-1</h1>
+<h2 id="1-la-regle">1. La règle</h2>
+<ul>
+<li><strong>3</strong> copies des données (l'original + 2 sauvegardes)</li>
+<li><strong>2</strong> types de supports différents (ex. disque interne/NAS + disque externe)</li>
+<li><strong>1</strong> copie hors site (cloud chiffré ou autre lieu)
+Variante 3-2-1-1-0 : 1 copie hors ligne/immuable, 0 erreur après test de restauration.</li>
+</ul>
+<h2 id="2-exemple-pour-un-foyer-petit-projet">💡 2. Exemple pour un foyer / petit projet</h2>
+<table>
+<thead>
+<tr>
+<th>Copie</th>
+<th>Support</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Données sur PC</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2</td>
+<td>NAS (snapshots)</td>
+<td>Historique des fichiers, Time Machine, restic</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Disque USB externe tournant</td>
+<td>rsync / Hyper Backup</td>
+</tr>
+<tr>
+<td>Hors site</td>
+<td>Cloud chiffré (Backblaze B2, etc.)</td>
+<td>rclone crypt, restic, Borg</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-quoi-sauvegarder">🛟 3. Quoi sauvegarder</h2>
+<p>Documents, photos, code (git + remote), bases de données (dump), configs (routeur, switch, NAS), gestionnaire de mots de passe, clés (WireGuard, SSH, GPG).</p>
+<h2 id="4-outils">4. Outils</h2>
+<ul>
+<li><strong>restic / Borg</strong> : dédupliqué, chiffré, versionné.</li>
+<li><strong>rsync</strong> : copie simple.</li>
+<li><strong>rclone</strong> : synchronisation vers le cloud.</li>
+</ul>
+<p>Exemple restic :</p>
+<pre><code class="language-bash">export RESTIC_REPOSITORY=/mnt/backup/restic
+restic init
+restic backup ~/Documents ~/Projets
+restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune
+restic check
+</code></pre>
+<p>Planification : cron / systemd timer / Planificateur de tâches.</p>
+<h2 id="5-principes">🏗️ 5. Principes</h2>
+<ul>
+<li><strong>Automatiser</strong> (jour/semaine).</li>
+<li><strong>Chiffrer</strong> et sauvegarder la passphrase séparément.</li>
+<li><strong>Versionner</strong> pour contrer ransomware et suppressions.</li>
+<li><strong>Isoler</strong> : sauvegarde non montée en permanence ou immuable.</li>
+<li><strong>Surveiller</strong> : alertes e-mail en cas d'échec.</li>
+<li><strong>Tester la restauration</strong> chaque trimestre.</li>
+</ul>
+<h2 id="6-plan-de-reprise">🗂️ 6. Plan de reprise</h2>
+<p>Documenter : où sont les sauvegardes, comment restaurer, mots de passe/clés, ordre de remise en route.</p>
+<hr />
+<div align="center">
+
+⬅️ 🔐 VPN · 📚 Sommaire · 🏠 Accueil · 📶 Wi-Fi ➡️
+
+</div>
+
+<hr />
+<h1 id="guide-wi-fi-canaux-point-dacces-filaire-mesh">📶 Guide Wi-Fi : canaux, point d'accès filaire, mesh</h1>
+<h2 id="1-bandes">1. Bandes</h2>
+<table>
+<thead>
+<tr>
+<th>Bande</th>
+<th>Portée</th>
+<th>Débit</th>
+<th>Remarques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2,4 GHz</td>
+<td>Longue</td>
+<td>Faible</td>
+<td>Congestionnée ; canaux 1, 6, 11 non chevauchants</td>
+</tr>
+<tr>
+<td>5 GHz</td>
+<td>Moyenne</td>
+<td>Élevé</td>
+<td>Plus de canaux ; DFS sur certains</td>
+</tr>
+<tr>
+<td>6 GHz (Wi-Fi 6E/7)</td>
+<td>Courte</td>
+<td>Très élevé</td>
+<td>Peu d'interférences, appareils compatibles requis</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-choix-des-canaux">📶 2. Choix des canaux</h2>
+<ul>
+<li><strong>2,4 GHz</strong> : largeur 20 MHz, canal 1, 6 ou 11 (en Europe aussi 1-13, mais rester sur 1/6/11).</li>
+<li><strong>5 GHz</strong> : largeur 20/40 MHz en habitat dense, 80 MHz si peu de voisins. Canaux 36-48 (sans DFS) ; 52-140 (DFS, peuvent être libérés lors de détection radar).</li>
+<li>Analyser avec : WiFiman, Wi-Fi Analyzer, <code>iw dev wlan0 scan</code>, NetSpot.</li>
+<li>Utiliser des canaux différents pour des AP voisins ; réduire la puissance d'émission plutôt que la maximiser.</li>
+<li>Canal automatique OK pour un seul AP ; fixer manuellement avec plusieurs AP.</li>
+</ul>
+<h2 id="3-points-dacces-filaires-recommande">3. Points d'accès filaires (recommandé)</h2>
+<p>Plusieurs AP reliés en <strong>Ethernet</strong> à un switch valent mieux que du mesh sans fil.
+1. Placer les AP au plafond, au centre des zones, loin des obstacles métalliques.
+2. Alimenter en <strong>PoE</strong> (802.3af/at).
+3. Même SSID et mot de passe, même sécurité, itinérance (802.11k/v/r).
+4. Désactiver le DHCP sur les AP ; mode AP (pas routeur).
+5. Un SSID par VLAN (LAN, IoT, Invités), trunk vers l'AP.
+6. Plan de canaux d'exemple en 20 MHz : AP1 canaux 1/36, AP2 canaux 6/44, AP3 canaux 11/48. Avec des canaux 5 GHz de 40 ou 80 MHz, espacez davantage les points d'accès et évitez les canaux DFS si les coupures radar posent problème.</p>
+<h2 id="4-mesh">📶 4. Mesh</h2>
+<ul>
+<li>À utiliser quand le câblage est impossible.</li>
+<li><strong>Backhaul filaire</strong> si possible (Ethernet) ; sinon backhaul dédié tri-bande.</li>
+<li>Chaque saut sans fil réduit le débit (~50 %).</li>
+<li>Placer les nœuds à mi-chemin, avec bon signal (≥ -65 dBm) vers le nœud principal.</li>
+<li>Mettre à jour firmware ; éviter de mélanger les marques.</li>
+</ul>
+<h2 id="5-securite">🛡️ 5. Sécurité</h2>
+<p>WPA3 (ou WPA2/WPA3 mixte), mot de passe long, WPS désactivé, SSID invité isolé (isolation client), admin sur VLAN de management.</p>
+<h2 id="6-optimisation">6. Optimisation</h2>
+<ul>
+<li>Séparer SSID 2,4 / 5 GHz seulement si des appareils posent problème.</li>
+<li>Désactiver les débits bas (1/2/5,5 Mbps) en 2,4 GHz.</li>
+<li>Pays de réglementation : France ; respecter la puissance autorisée.</li>
+</ul>
+<h2 id="7-diagnostic">🧪 7. Diagnostic</h2>
+<p>Mesurer avec iperf3 (<code>iperf3 -s</code> / <code>iperf3 -c IP</code>), vérifier RSSI, SNR (&gt;25 dB), canal saturé, appareils anciens ralentissant la cellule.</p>
+<hr />
+<div align="center">
+
+⬅️ 🛟 Sauvegarde 3-2-1 · 📚 Sommaire · 🏠 Accueil · 🍎 macOS ➡️
+
+</div>
+
+<hr />
+<h1 id="section-macos">🍎 Section macOS</h1>
+<h2 id="1-reseau-de-base">1. Réseau de base</h2>
+<ul>
+<li>Réglages Système &gt; Réseau : Wi-Fi/Ethernet, DNS, IP manuelle, proxy.</li>
+<li>Terminal : <code>ifconfig</code>, <code>networksetup -listallhardwareports</code>, <code>scutil --dns</code>, <code>ping</code>, <code>traceroute</code>, <code>networkQuality</code>.</li>
+<li>Vider le cache DNS : <code>sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder</code>.</li>
+</ul>
+<h2 id="2-imprimante-reseau">🖨️ 2. Imprimante réseau</h2>
+<ol>
+<li>Réglages Système &gt; Imprimantes et scanners &gt; Ajouter.</li>
+<li>Onglet IP : adresse, protocole <strong>IPP</strong> (ou AirPrint / LPD), nom.</li>
+<li>Utiliser « AirPrint » ou « Sélectionner un logiciel » pour le pilote.</li>
+<li>Interface CUPS : <code>cupsctl WebInterface=yes</code> puis <code>http://localhost:631</code>.
+Entre VLAN : autoriser mDNS (Bonjour, UDP 5353).</li>
+</ol>
+<h2 id="3-partage-smb-nas">📂 3. Partage SMB / NAS</h2>
+<ul>
+<li>Finder &gt; Aller &gt; Se connecter au serveur (⌘K) &gt; <code>smb://NAS-MAISON/Commun</code>.</li>
+<li>Ajouter aux Éléments de connexion pour montage automatique.</li>
+<li>Accélérer les partages réseau : désactiver <code>.DS_Store</code> réseau :
+<code>defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true</code></li>
+<li>Privilégier SMB (AFP abandonné).</li>
+</ul>
+<h2 id="4-time-machine-vers-nas">📂 4. Time Machine vers NAS</h2>
+<ol>
+<li>Sur le NAS : activer le service Time Machine (SMB) et créer un quota.</li>
+<li>Mac : Réglages Système &gt; Général &gt; Time Machine &gt; Ajouter une sauvegarde.</li>
+<li>Chiffrer la sauvegarde. Complément : copie hors site (règle 3-2-1).</li>
+</ol>
+<h2 id="5-vpn">🔐 5. VPN</h2>
+<ul>
+<li>WireGuard : app officielle (App Store) &gt; importer le <code>.conf</code>.</li>
+<li>Tailscale : app macOS (App Store ou site), connexion SSO, exit node optionnel.</li>
+<li>VPN natif : Réglages &gt; VPN (IKEv2 de préférence ; L2TP/IPsec est ancien, à réserver aux équipements qui l'exigent).</li>
+</ul>
+<h2 id="6-vlan-et-wi-fi">📶 6. VLAN et Wi-Fi</h2>
+<ul>
+<li>Wi-Fi : sélectionner le SSID du VLAN voulu ; l'adresse Wi-Fi privée (Réglages &gt; Wi-Fi &gt; Détails) peut être fixe par réseau ou changer selon le réglage choisi. Pour une réservation DHCP par adresse MAC, choisissez l'adresse fixe de ce réseau ou désactivez l'adresse privée sur votre réseau domestique.</li>
+<li>Diagnostic sans fil : maintenir ⌥ + clic sur l'icône Wi-Fi (RSSI, canal, débit) ; « Diagnostic sans fil » pour analyser les canaux.</li>
+<li>VLAN sur Mac (rare) : Réglages &gt; Réseau &gt; ... &gt; Créer un VLAN (Ethernet).</li>
+</ul>
+<h2 id="7-securite">🛡️ 7. Sécurité</h2>
+<p>FileVault activé, pare-feu activé (Réglages &gt; Réseau &gt; Pare-feu), partage de fichiers/écran désactivés si inutiles, mises à jour automatiques, utiliser un compte standard au quotidien.</p>
+<h2 id="8-depannage">🧪 8. Dépannage</h2>
+<ul>
+<li>Partage SMB lent : vérifier la signature SMB, le câble et le Wi-Fi.</li>
+<li>Imprimante absente : vérifier Bonjour/mDNS et l'IP.</li>
+<li><code>sudo ifconfig en0 down &amp;&amp; sudo ifconfig en0 up</code> pour relancer l'interface.</li>
+</ul>
+<hr />
+<div align="center">
+
+⬅️ 📶 Wi-Fi · 📚 Sommaire · 🏠 Accueil · 🏢 Petit bureau ➡️
+
+</div>
+
+<hr />
+<h1 id="guide-pour-un-petit-bureau-10-postes-et-plus">🏢 Guide pour un petit bureau (10 postes et plus)</h1>
+<h2 id="1-pourquoi-changer-dechelle">🏗️ 1. Pourquoi changer d'échelle</h2>
+<p>Au-delà de 10 postes, le matériel grand public atteint ses limites : stabilité, sécurité, supervision, sauvegarde et responsabilités légales (données clients, RGPD).</p>
+<h2 id="2-architecture-recommandee">🏗️ 2. Architecture recommandée</h2>
+<ul>
+<li>Fibre professionnelle ou box pro avec IP fixe si besoin.</li>
+<li>Pare-feu/routeur dédié (pfSense, OPNsense, UniFi, MikroTik, Fortinet).</li>
+<li>Switch administrable PoE, 24 ports si possible, avec marge d'extension de 30 %.</li>
+<li>Points d'accès filaires PoE (un pour 15-25 appareils, selon la surface).</li>
+<li>NAS ou serveur de fichiers avec UPS.</li>
+<li>Baie ou coffret de brassage, panneau de brassage, câblage Cat6/Cat6A.</li>
+</ul>
+<h2 id="3-segmentation-proposee">🧱 3. Segmentation proposée</h2>
+<table>
+<thead>
+<tr>
+<th>VLAN</th>
+<th>Usage</th>
+<th>Sous-réseau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Postes de travail</td>
+<td>192.168.10.0/24</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Imprimantes / IoT</td>
+<td>192.168.20.0/24</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Invités</td>
+<td>192.168.30.0/24</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Serveurs / NAS</td>
+<td>192.168.40.0/24</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Téléphonie VoIP</td>
+<td>192.168.50.0/24</td>
+</tr>
+<tr>
+<td>99</td>
+<td>Management</td>
+<td>192.168.99.0/24</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-services">🧩 4. Services</h2>
+<ul>
+<li><strong>DHCP</strong> sur le pare-feu avec réservations pour imprimantes et serveurs.</li>
+<li><strong>DNS</strong> local avec un domaine interne dédié (par exemple un sous-domaine de votre domaine réel). Évitez <code>.local</code>, réservé à mDNS/Bonjour, source de conflits.</li>
+<li><strong>Annuaire</strong> (Active Directory, Entra ID, ou LDAP) pour centraliser les comptes dès 10 à 15 utilisateurs.</li>
+<li><strong>Partages</strong> SMB par service, droits par groupes (voir guide NAS).</li>
+<li><strong>Imprimantes</strong> : serveur d'impression ou impression directe avec adresses réservées en DHCP.</li>
+</ul>
+<h2 id="5-securite_1">🛡️ 5. Sécurité</h2>
+<ul>
+<li>Authentification multifacteur sur les comptes critiques et le VPN.</li>
+<li>VPN pour le télétravail ; aucun service exposé directement.</li>
+<li>Mises à jour centralisées, antivirus/EDR, chiffrement des postes.</li>
+<li>Comptes nominatifs, administrateur séparé, journaux conservés.</li>
+<li>Wi-Fi d'entreprise en WPA3-Enterprise (802.1X/RADIUS) si possible ; invités isolés.</li>
+</ul>
+<h2 id="6-sauvegarde-et-continuite">🛟 6. Sauvegarde et continuité</h2>
+<ul>
+<li>Règle 3-2-1 avec au moins une copie hors ligne ou immuable.</li>
+<li>Sauvegarde automatisée du serveur, des postes critiques et des configurations.</li>
+<li>Plan de reprise écrit (PRA) : qui, quoi, dans quel ordre, délai cible.</li>
+<li>UPS avec arrêt propre du NAS/serveur.</li>
+</ul>
+<h2 id="7-exploitation">▶️ 7. Exploitation</h2>
+<ul>
+<li>Supervision (Uptime Kuma, Zabbix, outils du constructeur).</li>
+<li>Inventaire à jour (voir la checklist d'installation).</li>
+<li>Documentation, schémas, sauvegarde des configurations.</li>
+<li>Procédures d'arrivée et de départ des employés.</li>
+</ul>
+<h2 id="8-check-list-de-deploiement">🔌 8. Check-list de déploiement</h2>
+<ul>
+<li>[ ] Besoins mesurés (postes, débit, surface, applications critiques)</li>
+<li>[ ] Matériel dimensionné avec marge</li>
+<li>[ ] Câblage et baie installés, étiquetés</li>
+<li>[ ] VLAN et règles de pare-feu configurés et testés</li>
+<li>[ ] Wi-Fi mesuré sur site, canaux planifiés</li>
+<li>[ ] Comptes, droits et MFA en place</li>
+<li>[ ] Sauvegarde et restauration testées</li>
+<li>[ ] Documentation remise au responsable</li>
+</ul>
+<h2 id="9-budget-indicatif">🧰 9. Budget indicatif</h2>
+<p>Le coût varie selon le matériel et la région. Prévoyez : pare-feu, switch PoE, points d'accès, NAS avec disques, UPS, câblage, et du temps d'installation. Demandez plusieurs devis.</p>
+<hr />
+<div align="center">
+
+⬅️ 🍎 macOS · 📚 Sommaire · 🏠 Accueil · FAQ ❓
+
+</div>
+
+<hr />
+<h1 id="securite-du-reseau-local">🛡️ Sécurité du réseau local</h1>
+<h2 id="le-minimum-indispensable">Le minimum indispensable</h2>
+<ul>
+<li>Mot de passe administrateur du routeur changé et unique.</li>
+<li>Firmware du routeur et du NAS à jour.</li>
+<li>Wi-Fi en WPA3 ou WPA2-AES, mot de passe long, WPS désactivé.</li>
+<li>Administration du routeur depuis Internet désactivée.</li>
+<li>Aucune redirection de port sans raison précise et temporaire.</li>
+<li>Pare-feu actif sur chaque PC, système et logiciels à jour.</li>
+<li>Comptes utilisateurs avec mots de passe ; pas de partage en écriture pour « Tout le monde ».</li>
+</ul>
+<h2 id="separer-les-usages">Séparer les usages</h2>
+<ul>
+<li>Wi-Fi invité pour les visiteurs.</li>
+<li>VLAN ou réseau séparé pour objets connectés et caméras si le matériel le permet.</li>
+<li>Le NAS ne doit être accessible qu'aux comptes qui en ont besoin.</li>
+</ul>
+<h2 id="acces-depuis-lexterieur">Accès depuis l'extérieur</h2>
+<p>Préférez un VPN : WireGuard sur le routeur ou un petit serveur, ou Tailscale pour une mise en place simple entre vos appareils. N'exposez jamais directement SMB, RDP ou l'interface d'administration du NAS sur Internet.</p>
+<h2 id="sauvegardes">🛟 Sauvegardes</h2>
+<p>Règle 3-2-1 : trois copies des données importantes, sur deux supports différents, dont une hors du domicile ou dans le cloud. Testez une restauration de temps en temps : une sauvegarde non testée n'est qu'une hypothèse.</p>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="interfaces-routeur-nas-switch-et-wi-fi">📸 Interfaces routeur, NAS, switch et Wi-Fi</h1>
+<blockquote>
+<p>📝 <strong>Note</strong>
+Les visuels ci-dessous sont des <strong>illustrations schématiques</strong> d'interfaces génériques, créées pour PcNETWORK. Ce ne sont pas des captures d'écran de marques réelles : chaque fabricant (box opérateur, Synology, QNAP, TP-Link, Ubiquiti…) présente les mêmes réglages avec une mise en page différente. Cherchez les <strong>libellés</strong> indiqués, pas l'emplacement exact des boutons.</p>
+</blockquote>
+<h2 id="routeur-box-dhcp-et-reservations">🌐 Routeur / Box — DHCP et réservations</h2>
+<p>À régler, dans cet ordre :</p>
+<ol>
+<li><strong>Réseau local</strong> : adresse du routeur <code>192.168.10.1</code>, masque <code>/24</code>.</li>
+<li><strong>Plage DHCP</strong> : <code>192.168.10.100</code> → <code>192.168.10.199</code>.</li>
+<li><strong>Réservations DHCP</strong> : NAS <code>.20</code>, imprimante <code>.30</code>, serveur <code>.40</code> (par adresse MAC).</li>
+<li><strong>Wi-Fi</strong> : WPA3 (ou WPA2-AES), mot de passe long, <strong>WPS désactivé</strong>.</li>
+<li><strong>Sécurité</strong> : aucune redirection de port inutile, accès distant par VPN uniquement.</li>
+</ol>
+<h2 id="nas-partages-smb-et-sauvegarde">💾 NAS — partages SMB et sauvegarde</h2>
+<ol>
+<li><strong>Dossiers partagés</strong> en SMB, <strong>SMB1 désactivé</strong>, droits par dossier.</li>
+<li><strong>Un compte par personne</strong>, mot de passe fort et double authentification.</li>
+<li><strong>Sauvegarde 3-2-1</strong> : copie locale + copie hors site, test de restauration mensuel.</li>
+<li><strong>Instantanés quotidiens</strong> conservés 30 jours contre les ransomwares.</li>
+</ol>
+<h2 id="switch-administrable-vlan">🏷️ Switch administrable — VLAN</h2>
+<ol>
+<li>Créer les VLAN <strong>10</strong> (PC), <strong>20</strong> (IoT), <strong>30</strong> (invités), <strong>40</strong> (serveurs), <strong>99</strong> (gestion).</li>
+<li>Ports d'accès dans le VLAN de l'équipement branché ; <strong>trunk</strong> vers le routeur.</li>
+<li>Règles inter-VLAN : invités et IoT n'accèdent pas aux PC de confiance.</li>
+</ol>
+<h2 id="point-dacces-wi-fi-canaux">📶 Point d'accès Wi-Fi — canaux</h2>
+<ol>
+<li><strong>2,4 GHz</strong> : canal 1, 6 ou 11 uniquement. <strong>5 GHz</strong> : largeur 80 MHz.</li>
+<li>SSID invités <strong>isolé</strong> du réseau principal.</li>
+<li>AP câblé, placé au centre du logement ; un AP par étage si besoin.</li>
+</ol>
+<h2 id="ajouter-vos-vraies-captures">📷 Ajouter vos vraies captures</h2>
+<p>Vous pouvez remplacer ces illustrations par des captures de vos équipements dans <code>assets/captures/</code>. Avant de publier une capture, vérifiez qu'elle ne montre <strong>aucune</strong> information personnelle :</p>
+<ul>
+<li>[ ] Aucun mot de passe, clé Wi-Fi ou QR code de connexion</li>
+<li>[ ] Aucun numéro de série, adresse MAC complète ou identifiant opérateur</li>
+<li>[ ] Aucun nom de famille dans les SSID, noms de PC ou dossiers</li>
+<li>[ ] Adresses IP publiques masquées (les IP locales du plan <code>192.168.10.0/24</code> sont sans risque)</li>
+</ul>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="schemas-reseau-pcnetwork">🖼️ Schémas réseau PcNETWORK</h1>
+<h2 id="topologie-en-etoile">🏗️ Topologie en étoile</h2>
+<h2 id="segmentation-vlan">🧱 Segmentation VLAN</h2>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="depannage">🩺 Dépannage</h1>
+<h2 id="methode">▶️ Méthode</h2>
+<p>Procédez dans l'ordre, du physique vers le logiciel :</p>
+<ol>
+<li>Câbles branchés, voyants du switch et de la carte réseau allumés.</li>
+<li>Adresse IP reçue dans le bon sous-réseau (<code>192.168.10.x</code>).</li>
+<li>Ping de la passerelle <code>192.168.10.1</code>.</li>
+<li>Ping d'un autre PC par son adresse IP.</li>
+<li>Ping par son nom, pour tester la résolution de noms.</li>
+<li>Test du partage ou du service concerné.</li>
+</ol>
+<h2 id="cas-frequents">Cas fréquents</h2>
+<ul>
+<li><strong>Adresse <code>169.254.x.x</code></strong> : le PC n'a pas reçu d'adresse DHCP. Vérifiez câble, switch et routeur.</li>
+<li><strong>Ping IP OK, nom introuvable</strong> : utilisez l'adresse IP ou la réservation DHCP ; vérifiez le DNS local du routeur.</li>
+<li><strong>Partage visible mais accès refusé</strong> : compte, mot de passe, droits de partage et droits du dossier.</li>
+<li><strong>Débit bloqué vers 100 Mb/s</strong> : câble ou port ancien ; vérifiez la vitesse négociée dans les propriétés de la carte.</li>
+<li><strong>Wi-Fi lent loin du routeur</strong> : ajoutez un point d'accès relié par câble plutôt qu'un répéteur sans fil.</li>
+<li><strong>Deux routeurs en cascade</strong> : passez le second en mode point d'accès pour éviter le double NAT.</li>
+</ul>
+<h2 id="mesurer-le-debit-local">Mesurer le débit local</h2>
+<p>Avec <code>iperf3</code>, lancez <code>iperf3 -s</code> sur un PC, puis <code>iperf3 -c ADRESSE-DU-PC</code> sur l'autre. Cela mesure le réseau seul, sans l'influence d'Internet ni du disque.</p>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="faq">❓ FAQ</h1>
+<h2 id="general">Général</h2>
+<p><strong>Par où commencer ?</strong>
+Remplissez l'inventaire de la checklist d'installation, regardez les schémas réseau, puis suivez les guides dans l'ordre.</p>
+<p><strong>Ai-je besoin de VLAN à la maison ?</strong>
+Pas obligatoirement. Ils sont utiles pour isoler les objets connectés et les invités, et nécessitent un switch administrable et un routeur compatible.</p>
+<h2 id="imprimante">🖨️ Imprimante</h2>
+<p><strong>Mon imprimante n'est pas trouvée.</strong>
+Vérifiez qu'elle est sur le même sous-réseau, qu'elle a une adresse stable (réservation DHCP), et que mDNS ou les ports 631/9100 sont autorisés entre VLAN.</p>
+<h2 id="nas">📂 NAS</h2>
+<p><strong>Un RAID suffit-il comme sauvegarde ?</strong>
+Non : il protège d'une panne de disque, pas d'une suppression, d'un ransomware ou d'un incendie.</p>
+<p><strong>Puis-je exposer mon NAS sur Internet ?</strong>
+Déconseillé. Utilisez un VPN.</p>
+<h2 id="vpn">🔐 VPN</h2>
+<p><strong>WireGuard ou Tailscale ?</strong>
+Tailscale est plus simple et fonctionne derrière un CGNAT. WireGuard offre un contrôle total mais demande une redirection de port UDP.</p>
+<p><strong>Le VPN se connecte mais je n'accède pas au réseau local.</strong>
+Vérifiez <code>AllowedIPs</code>, le routage IP, les règles de pare-feu et l'approbation du subnet router.</p>
+<h2 id="wi-fi">📶 Wi-Fi</h2>
+<p><strong>Quel canal choisir ?</strong>
+En 2,4 GHz : 1, 6 ou 11 en 20 MHz. En 5 GHz : canaux sans DFS (36-48) pour plus de stabilité.</p>
+<p><strong>Mesh ou point d'accès filaire ?</strong>
+Les points d'accès filaires sont préférables. Le mesh est un recours quand le câblage est impossible.</p>
+<h2 id="sauvegarde">🛟 Sauvegarde</h2>
+<p><strong>À quelle fréquence tester la restauration ?</strong>
+Au moins une fois par trimestre.</p>
+<h2 id="depannage_1">🧪 Dépannage</h2>
+<p><strong>Pas d'Internet.</strong>
+Testez dans l'ordre : <code>ping</code> de la passerelle, <code>ping 1.1.1.1</code>, <code>ping</code> d'un nom de domaine. Cela distingue un problème local, de routage ou de DNS. Utilisez ensuite les scripts de diagnostic (<code>check-network.sh</code> ou <code>check-network.ps1</code>).</p>
+<p><strong>Réseau lent.</strong>
+Mesurez avec <code>test-debit</code> (voir scripts), vérifiez le câble, le canal Wi-Fi et la charge sur le NAS.</p>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="glossaire-reseau">📖 Glossaire réseau</h1>
+<table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>APIPA</strong></td>
+<td>Adresse automatique <code>169.254.x.x</code> prise quand le DHCP ne répond pas : signe d'un problème.</td>
+</tr>
+<tr>
+<td><strong>AP (point d'accès)</strong></td>
+<td>Équipement qui diffuse le Wi-Fi, relié au réseau filaire.</td>
+</tr>
+<tr>
+<td><strong>Backhaul</strong></td>
+<td>Liaison entre les nœuds d'un mesh ou entre un AP et le réseau.</td>
+</tr>
+<tr>
+<td><strong>CGNAT</strong></td>
+<td>NAT mutualisé chez l'opérateur : pas d'IP publique propre, pas de redirection de port.</td>
+</tr>
+<tr>
+<td><strong>DHCP</strong></td>
+<td>Attribution automatique des adresses IP aux appareils.</td>
+</tr>
+<tr>
+<td><strong>DNS</strong></td>
+<td>Traduction des noms de domaine en adresses IP.</td>
+</tr>
+<tr>
+<td><strong>DFS</strong></td>
+<td>Sélection dynamique de fréquence : certains canaux 5 GHz sont libérés en cas de radar.</td>
+</tr>
+<tr>
+<td><strong>Ethernet</strong></td>
+<td>Technologie de réseau filaire.</td>
+</tr>
+<tr>
+<td><strong>Hôte</strong></td>
+<td>Appareil connecté au réseau.</td>
+</tr>
+<tr>
+<td><strong>iperf3</strong></td>
+<td>Outil de mesure du débit réel entre deux machines du réseau local.</td>
+</tr>
+<tr>
+<td><strong>IoT</strong></td>
+<td>Objets connectés (caméras, TV, domotique).</td>
+</tr>
+<tr>
+<td><strong>IP</strong></td>
+<td>Adresse d'un appareil sur le réseau.</td>
+</tr>
+<tr>
+<td><strong>IPv4 / IPv6</strong></td>
+<td>Versions du protocole IP ; IPv6 offre un espace d'adresses bien plus grand.</td>
+</tr>
+<tr>
+<td><strong>LAN / WAN</strong></td>
+<td>Réseau local / réseau étendu (Internet).</td>
+</tr>
+<tr>
+<td><strong>MAC</strong></td>
+<td>Identifiant matériel d'une carte réseau.</td>
+</tr>
+<tr>
+<td><strong>Masque / CIDR</strong></td>
+<td>Définit la taille d'un sous-réseau (ex. /24 = 254 hôtes).</td>
+</tr>
+<tr>
+<td><strong>Mesh</strong></td>
+<td>Ensemble de bornes Wi-Fi coopérant pour former un seul réseau.</td>
+</tr>
+<tr>
+<td><strong>mDNS / Bonjour</strong></td>
+<td>Découverte de services locaux (AirPrint, Chromecast), bloquée entre VLAN.</td>
+</tr>
+<tr>
+<td><strong>NAS</strong></td>
+<td>Serveur de stockage réseau.</td>
+</tr>
+<tr>
+<td><strong>NAT</strong></td>
+<td>Traduction d'adresses privées en adresse publique.</td>
+</tr>
+<tr>
+<td><strong>PoE</strong></td>
+<td>Alimentation électrique via le câble Ethernet.</td>
+</tr>
+<tr>
+<td><strong>RAID</strong></td>
+<td>Regroupement de disques pour la tolérance de panne ; ne remplace pas une sauvegarde.</td>
+</tr>
+<tr>
+<td><strong>RFC1918</strong></td>
+<td>Plages privées : 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.</td>
+</tr>
+<tr>
+<td><strong>Routeur</strong></td>
+<td>Relie des réseaux entre eux.</td>
+</tr>
+<tr>
+<td><strong>Réservation DHCP</strong></td>
+<td>Adresse toujours identique attribuée par le routeur à un appareil, reconnu par son adresse MAC.</td>
+</tr>
+<tr>
+<td><strong>SMB</strong></td>
+<td>Protocole de partage de fichiers et d'imprimantes.</td>
+</tr>
+<tr>
+<td><strong>SSID</strong></td>
+<td>Nom d'un réseau Wi-Fi.</td>
+</tr>
+<tr>
+<td><strong>Subnet / sous-réseau</strong></td>
+<td>Portion d'un réseau IP.</td>
+</tr>
+<tr>
+<td><strong>Switch</strong></td>
+<td>Commutateur reliant des appareils dans un LAN.</td>
+</tr>
+<tr>
+<td><strong>Tagged / Untagged</strong></td>
+<td>Trame avec ou sans étiquette VLAN 802.1Q.</td>
+</tr>
+<tr>
+<td><strong>Trunk</strong></td>
+<td>Lien portant plusieurs VLAN.</td>
+</tr>
+<tr>
+<td><strong>VLAN</strong></td>
+<td>Réseau local virtuel : segmentation logique d'un même switch.</td>
+</tr>
+<tr>
+<td><strong>VPN</strong></td>
+<td>Tunnel chiffré entre deux points.</td>
+</tr>
+<tr>
+<td><strong>Tailscale</strong></td>
+<td>Réseau privé maillé basé sur WireGuard.</td>
+</tr>
+<tr>
+<td><strong>WireGuard</strong></td>
+<td>Protocole VPN moderne et rapide.</td>
+</tr>
+<tr>
+<td><strong>WPA3</strong></td>
+<td>Standard de sécurité Wi-Fi actuel.</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi 6/6E/7</strong></td>
+<td>Générations du Wi-Fi ; 6E ajoute la bande 6 GHz.</td>
+</tr>
+<tr>
+<td><strong>3-2-1</strong></td>
+<td>Règle de sauvegarde : 3 copies, 2 supports, 1 hors site.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="tests-des-scripts">🧪 Tests des scripts</h1>
+<p>Cochez chaque case après exécution sur la machine concernée.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Win 10</th>
+<th>Win 11</th>
+<th>Debian</th>
+<th>Ubuntu</th>
+<th>macOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diagnostic rapide (<code>check-network</code>)</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Diagnostic complet : IP, passerelle, DNS, Internet</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Détection d'une adresse <code>169.254.x.x</code> (câble débranché + DHCP coupé)</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Vitesse négociée affichée</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Ping d'une machine par nom</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Rapport <code>.txt</code> créé dans <code>scripts/rapports/</code></td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><code>test-debit</code> serveur + client (iperf3)</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="commandes">▶️ Commandes</h2>
+<pre><code class="language-powershell">.\scripts\diagnostic-windows.ps1 -Hosts PC-BUREAU
+.\scripts\test-debit.ps1 -Mode client -Server 192.168.10.20
+</code></pre>
+<pre><code class="language-bash">chmod +x scripts/*.sh
+./scripts/diagnostic-linux.sh PC-BUREAU
+./scripts/test-debit.sh client 192.168.10.20
+</code></pre>
+<hr />
+<div align="center">
+
+📚 Documentation · 🏠 Accueil · ❓ FAQ · 📖 Glossaire
+
+</div>
+
+<hr />
+<h1 id="scripts-pcnetwork">🛠️ Scripts PcNETWORK</h1>
+<p>Ce dossier contient les scripts de diagnostic du projet <strong>PcNETWORK</strong>. Ils vérifient qu'un PC est bien connecté au réseau local, qu'il joint la passerelle et Internet, et que les autres machines répondent. Ils complètent le README principal et la documentation.</p>
+<h2 id="contenu-du-dossier">Contenu du dossier</h2>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Système</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check-network.ps1</code></td>
+<td>Windows (PowerShell)</td>
+<td>Diagnostic rapide : configuration IP, passerelle, DNS</td>
+</tr>
+<tr>
+<td><code>check-network.sh</code></td>
+<td>Linux / macOS (bash)</td>
+<td>Même diagnostic rapide</td>
+</tr>
+<tr>
+<td><code>diagnostic-windows.ps1</code></td>
+<td>Windows (PowerShell)</td>
+<td>Diagnostic complet avec rapport texte dans <code>rapports/</code></td>
+</tr>
+<tr>
+<td><code>diagnostic-linux.sh</code></td>
+<td>Linux / macOS (bash)</td>
+<td>Diagnostic complet avec rapport texte dans <code>rapports/</code></td>
+</tr>
+<tr>
+<td><code>test-debit.ps1</code></td>
+<td>Windows (PowerShell)</td>
+<td>Mesure du débit entre deux PC avec <code>iperf3</code></td>
+</tr>
+<tr>
+<td><code>test-debit.sh</code></td>
+<td>Linux / macOS (bash)</td>
+<td>Même mesure de débit</td>
+</tr>
+</tbody>
+</table>
+<p>Les scripts ne modifient ni la configuration réseau, ni le pare-feu, ni les partages. Les diagnostics complets et les tests de débit écrivent uniquement leur rapport dans <code>scripts/rapports/</code>, ignoré par Git.</p>
+<h2 id="ce-que-verifient-les-diagnostics-complets">🧪 Ce que vérifient les diagnostics complets</h2>
+<ol>
+<li>L'adresse IP du PC, avec détection d'une adresse <code>169.254.x.x</code> (APIPA, signe d'un DHCP défaillant) et avertissement si elle sort du plan <code>192.168.10.x</code>.</li>
+<li>La vitesse négociée de la carte réseau (avertissement à 100 Mb/s ou moins en filaire).</li>
+<li>La passerelle, détectée automatiquement ou imposée par paramètre.</li>
+<li>La résolution DNS et la joignabilité d'Internet.</li>
+<li>Les machines nommées en paramètre, si vous en indiquez.</li>
+</ol>
+<p>Code de sortie : <code>0</code> si aucun échec, <code>1</code> si au moins un test échoue, <code>2</code> en cas d'usage incorrect.</p>
+<h2 id="utilisation">▶️ Utilisation</h2>
+<h3 id="windows-powershell">🪟 Windows (PowerShell)</h3>
+<pre><code class="language-powershell"># Autoriser les scripts pour la session en cours uniquement
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+.\check-network.ps1
+.\diagnostic-windows.ps1 -Hosts PC-BUREAU,NAS-MAISON
+.\test-debit.ps1 -Mode server
+.\test-debit.ps1 -Mode client -Server 192.168.10.20
+</code></pre>
+<h3 id="linux-macos-bash">🐧 Linux / macOS (bash)</h3>
+<pre><code class="language-bash">chmod +x check-network.sh diagnostic-linux.sh test-debit.sh
+./check-network.sh
+./diagnostic-linux.sh PC-BUREAU NAS-MAISON
+./test-debit.sh server
+./test-debit.sh client 192.168.10.20
+</code></pre>
+<h3 id="mesurer-le-debit-avec-iperf3">Mesurer le débit avec iperf3</h3>
+<p>Lancez le mode serveur sur un PC, puis le mode client sur l'autre. Une seule mesure est effectuée, puis interprétée. Valeurs attendues en filaire : environ 900 Mb/s en Gigabit et environ 2,3 Gb/s en 2,5 GbE. Un résultat nettement inférieur indique un câble ancien (Cat5), un port négocié en 100 Mb/s ou un équipement limitant.</p>
+<h2 id="interpreter-les-resultats">📊 Interpréter les résultats</h2>
+<table>
+<thead>
+<tr>
+<th>Constat</th>
+<th>Piste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresse <code>169.254.x.x</code></td>
+<td>Vérifier le câble, le port du switch et le DHCP du routeur</td>
+</tr>
+<tr>
+<td>La passerelle ne répond pas</td>
+<td>Mauvais sous-réseau ou câble défectueux</td>
+</tr>
+<tr>
+<td>Internet OK, mais PC invisibles</td>
+<td>Réseau défini en Privé, découverte activée, pare-feu</td>
+</tr>
+<tr>
+<td>Débit faible</td>
+<td>Câble, vitesse négociée, Wi-Fi saturé, disque lent</td>
+</tr>
+</tbody>
+</table>
+<p>Pour aller plus loin, consultez depannage.md et le tableau de tests.</p>
+<h2 id="bonnes-pratiques_1">✨ Bonnes pratiques</h2>
+<ul>
+<li>Lisez un script avant de l'exécuter.</li>
+<li>Adaptez les adresses et noms de machines à votre réseau grâce aux paramètres prévus.</li>
+<li>Lancez les tests depuis un PC en Ethernet pour obtenir des mesures fiables.</li>
+<li>Ne publiez pas un rapport sans le relire : il contient le nom de la machine et ses adresses locales.</li>
+</ul>
+<h2 id="licence_1">⚖️ Licence</h2>
+<p>Ce projet est publié sous licence Mozilla Public License 2.0.</p>
+</body></html>

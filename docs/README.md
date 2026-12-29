@@ -34,6 +34,8 @@ Ce dossier contient la documentation détaillée du projet **PcNETWORK**. Il com
 | [faq.md](faq.md) | Questions fréquentes |
 | [glossaire.md](glossaire.md) | Vocabulaire réseau expliqué simplement |
 | [schemas-reseau.md](schemas-reseau.md) | Schémas illustrés : étoile et VLAN |
+| [captures.md](captures.md) | Interfaces routeur, NAS, switch et Wi-Fi illustrées |
+| [guide-complet.pdf](guide-complet.pdf) | Guide complet imprimable (PDF, 43 pages) |
 | [structure.md](structure.md) | Arborescence du dépôt et conventions |
 
 ## Ordre de lecture conseillé

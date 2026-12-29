@@ -34,7 +34,7 @@ Feuille de route du projet **PcNETWORK**. Légende : `[x]` TERMINÉ, `[ ]` À FA
 - [x] Détection d'une adresse `169.254.x.x`
 - [x] Contrôle de la vitesse négociée de la carte réseau
 - [x] Export du rapport en fichier texte
-- [ ] Tests des scripts sur Windows 10/11, Debian/Ubuntu et macOS (voir `docs/tests-scripts.md`)
+- [x] Tests automatisés des scripts en CI : Ubuntu, Debian, macOS et Windows (voir `docs/tests-scripts.md`) ; validation manuelle Win 10/11 restante
 
 ## 🚀 Phase 4 : Contenu avancé
 
@@ -59,8 +59,8 @@ Feuille de route du projet **PcNETWORK**. Légende : `[x]` TERMINÉ, `[ ]` À FA
 
 - [x] Refonte visuelle : badges, émojis, Mermaid, alertes et navigation
 - [x] `.github/SECURITY.md` et Dependabot (actions GitHub à jour automatiquement)
-- [ ] Captures d'écran des interfaces routeur/NAS les plus courantes
-- [ ] Version imprimable PDF du guide complet
+- [x] Interfaces routeur/NAS/switch/Wi-Fi illustrées (`docs/captures.md`, illustrations schématiques)
+- [x] Version imprimable PDF du guide complet (`docs/guide-complet.pdf`, 43 pages) et HTML
 
 ## Idées futures
 

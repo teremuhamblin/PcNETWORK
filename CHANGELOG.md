@@ -3,6 +3,14 @@
 Toutes les modifications notables de **PcNETWORK** sont documentées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
+## [Non publié]
+
+### Ajouté
+
+- `docs/captures.md` : interfaces routeur, NAS, switch VLAN et Wi-Fi illustrées (schémas SVG dans `assets/captures/`).
+- Guide complet imprimable : `docs/guide-complet.pdf` (43 pages) et `docs/guide-complet.html`.
+- Workflow `tests-scripts.yml` : tests automatisés des scripts sur Ubuntu, Debian, macOS et Windows.
+
 ## [1.1.0] - 2026-12-29
 
 ### ✨ Amélioré

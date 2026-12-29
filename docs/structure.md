@@ -2,7 +2,7 @@
 
 > Document de référence de l'arborescence du dépôt : rôle de chaque dossier et fichier, conventions et chemins relatifs.
 >
-> 📦 **Version actuelle : v1.1.0** · 🗂️ **46 fichiers** · 🌐 Documentation en français · ⚖️ Licence MPL-2.0
+> 📦 **Version actuelle : v1.1.0** · 🗂️ **53 fichiers** · 🌐 Documentation en français · ⚖️ Licence MPL-2.0
 
 ## 🏗️ Vue d'ensemble
 
@@ -13,13 +13,19 @@ PcNETWORK/
 │   │   ├── bug_report.md
 │   │   └── feature_request.md
 │   ├── workflows/
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── tests-scripts.yml
 │   ├── CODE_OF_CONDUCT.md
 │   ├── CONTRIBUTING.md
 │   ├── dependabot.yml
 │   ├── SECURITY.md
 │   └── pull_request_template.md
 ├── assets/
+│   ├── captures/
+│   │   ├── interface-nas.svg
+│   │   ├── interface-routeur.svg
+│   │   ├── interface-switch-vlan.svg
+│   │   └── interface-wifi.svg
 │   ├── .gitkeep
 │   ├── schema-etoile.png
 │   └── schema-vlan.png
@@ -35,12 +41,15 @@ PcNETWORK/
 │   │   └── 08-petit-bureau.md
 │   ├── README.md
 │   ├── architecture.md
+│   ├── captures.md
 │   ├── checklist-installation.md
 │   ├── configuration-linux.md
 │   ├── configuration-windows.md
 │   ├── depannage.md
 │   ├── faq.md
 │   ├── glossaire.md
+│   ├── guide-complet.html
+│   ├── guide-complet.pdf
 │   ├── schemas-reseau.md
 │   ├── securite.md
 │   ├── structure.md
@@ -83,6 +92,7 @@ PcNETWORK/
 | `ISSUE_TEMPLATE/bug_report.md` | Modèle de signalement de bug (environnement, étapes, résultat attendu). |
 | `ISSUE_TEMPLATE/feature_request.md` | Modèle de demande d'évolution. |
 | `workflows/ci.yml` | Intégration continue (GitHub Actions) : vérification des scripts et de la documentation. |
+| `workflows/tests-scripts.yml` | Tests automatisés des scripts sur Ubuntu, Debian, macOS et Windows. |
 | `CODE_OF_CONDUCT.md` | Règles de comportement de la communauté. |
 | `CONTRIBUTING.md` | Procédure de contribution (branches, commits, relecture). |
 | `pull_request_template.md` | Modèle de description de pull request. |
@@ -93,6 +103,7 @@ PcNETWORK/
 
 - `schema-etoile.png` : topologie en étoile (routeur, switch, postes, AP).
 - `schema-vlan.png` : segmentation VLAN (10, 20, 30, 40, 99) et règles inter-VLAN.
+- `captures/` : illustrations schématiques des interfaces routeur, NAS, switch et Wi-Fi (SVG).
 - `.gitkeep` : conserve le dossier dans Git même s'il est vide.
 
 ## 📚 `docs/` : documentation
@@ -113,6 +124,8 @@ PcNETWORK/
 | `faq.md` | Questions fréquentes. |
 | `glossaire.md` | Vocabulaire réseau expliqué. |
 | `structure.md` | Ce document : arborescence et conventions. |
+| `captures.md` | Interfaces routeur, NAS, switch et Wi-Fi illustrées. |
+| `guide-complet.pdf` / `.html` | Guide complet imprimable (43 pages). |
 
 ### 📚 `docs/guides/` : guides thématiques
 

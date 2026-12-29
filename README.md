@@ -209,7 +209,8 @@ Des scripts de diagnostic sont fournis dans `scripts/`.
 | 🏢 Bureau | [Guide petit bureau](docs/guides/08-petit-bureau.md) | 10 postes et plus |
 | 🛡️ Sécurité | [Sécurité](docs/securite.md) | Le minimum indispensable |
 | 🩺 Dépannage | [Dépannage](docs/depannage.md) | Diagnostic méthodique |
-| 🖼️ Schémas | [Schémas réseau](docs/schemas-reseau.md) | Étoile et VLAN en images |
+| 🖼️ Schémas | [Schémas réseau](docs/schemas-reseau.md) · [Interfaces illustrées](docs/captures.md) | Étoile, VLAN, routeur et NAS en images |
+| 📄 Imprimable | [Guide complet PDF](docs/guide-complet.pdf) | Les 43 pages du guide, prêtes à imprimer |
 | 📖 Référence | [Glossaire](docs/glossaire.md) · [FAQ](docs/faq.md) · [Structure du dépôt](docs/structure.md) | Vocabulaire et réponses rapides |
 | 🛠️ Outils | [Scripts de diagnostic](scripts/README.md) · [Tests des scripts](docs/tests-scripts.md) | Vérifier et mesurer |
 | 🤝 Communauté | [Contribuer](.github/CONTRIBUTING.md) · [Code de conduite](.github/CODE_OF_CONDUCT.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) | Participer au projet |

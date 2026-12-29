@@ -1,10 +1,10 @@
-# Contribuer à PcNETWORK
+# 🤝 Contribuer à PcNETWORK
 
 Merci de votre intérêt pour **PcNETWORK** ! Ce projet est un guide pratique pour relier plusieurs PC en réseau local de façon simple, rapide et sécurisée. Toutes les contributions sont les bienvenues : corrections, nouveaux guides, scripts, traductions, retours d'expérience.
 
-## Sommaire
+## 📚 Sommaire
 
-- [Types de contributions](#types-de-contributions)
+- [Types de contributions](#-types-de-contributions)
 - [Avant de commencer](#avant-de-commencer)
 - [Signaler un problème ou proposer une idée](#signaler-un-problème-ou-proposer-une-idée)
 - [Proposer une modification](#proposer-une-modification)
@@ -12,9 +12,9 @@ Merci de votre intérêt pour **PcNETWORK** ! Ce projet est un guide pratique po
 - [Conventions pour les scripts](#conventions-pour-les-scripts)
 - [Messages de commit](#messages-de-commit)
 - [Checklist avant pull request](#checklist-avant-pull-request)
-- [Licence](#licence)
+- [Licence](#-licence)
 
-## Types de contributions
+## 🤝 Types de contributions
 
 - Corriger une faute, un lien cassé ou une information inexacte
 - Rédiger ou améliorer un fichier de `docs/`
@@ -121,6 +121,6 @@ feat(scripts): ajouter l'export du rapport en texte
 - [ ] `ROADMAP.md` est mis à jour si une tâche est terminée
 - [ ] Je n'ai inclus aucune donnée personnelle ou secrète
 
-## Licence
+## ⚖️ Licence
 
 En contribuant, vous acceptez que votre contribution soit publiée sous la même licence que le projet : [Mozilla Public License 2.0](../LICENSE).

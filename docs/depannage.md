@@ -1,6 +1,6 @@
-# Dépannage
+# 🩺 Dépannage
 
-## Méthode
+## ▶️ Méthode
 
 Procédez dans l'ordre, du physique vers le logiciel :
 
@@ -23,3 +23,11 @@ Procédez dans l'ordre, du physique vers le logiciel :
 ## Mesurer le débit local
 
 Avec `iperf3`, lancez `iperf3 -s` sur un PC, puis `iperf3 -c ADRESSE-DU-PC` sur l'autre. Cela mesure le réseau seul, sans l'influence d'Internet ni du disque.
+
+---
+
+<div align="center">
+
+[📚 Documentation](README.md) · [🏠 Accueil](../README.md) · [❓ FAQ](faq.md) · [📖 Glossaire](glossaire.md)
+
+</div>

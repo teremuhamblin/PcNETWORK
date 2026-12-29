@@ -1,8 +1,8 @@
-# Structure du dépôt PcNETWORK
+# 🗂️ Structure du dépôt PcNETWORK
 
 > Document de référence de l'arborescence du dépôt : rôle de chaque dossier et fichier, conventions et chemins relatifs.
 
-## Vue d'ensemble
+## 🏗️ Vue d'ensemble
 
 ```text
 PcNETWORK/
@@ -27,15 +27,19 @@ PcNETWORK/
 │   │   ├── 04-vpn-wireguard-tailscale.md
 │   │   ├── 05-sauvegarde-3-2-1.md
 │   │   ├── 06-wifi-canaux-ap-mesh.md
-│   │   └── 07-section-macos.md
+│   │   ├── 07-section-macos.md
+│   │   └── 08-petit-bureau.md
 │   ├── README.md
 │   ├── architecture.md
 │   ├── checklist-installation.md
 │   ├── configuration-linux.md
 │   ├── configuration-windows.md
 │   ├── depannage.md
+│   ├── faq.md
+│   ├── glossaire.md
 │   ├── schemas-reseau.md
 │   ├── securite.md
+│   ├── structure.md
 │   └── tests-scripts.md
 ├── scripts/
 │   ├── rapports/
@@ -81,7 +85,7 @@ PcNETWORK/
 - `schema-vlan.png` : segmentation VLAN (10, 20, 30, 40, 99) et règles inter-VLAN.
 - `.gitkeep` : conserve le dossier dans Git même s'il est vide.
 
-## `docs/` : documentation
+## 📚 `docs/` : documentation
 
 ### Documents généraux
 
@@ -96,8 +100,11 @@ PcNETWORK/
 | `schemas-reseau.md` | Page regroupant les schémas (étoile, VLAN). |
 | `securite.md` | Bonnes pratiques : pare-feu, VPN, mises à jour, mots de passe. |
 | `tests-scripts.md` | Mode d'emploi des scripts de test et de diagnostic. |
+| `faq.md` | Questions fréquentes. |
+| `glossaire.md` | Vocabulaire réseau expliqué. |
+| `structure.md` | Ce document : arborescence et conventions. |
 
-### `docs/guides/` : guides thématiques
+### 📚 `docs/guides/` : guides thématiques
 
 | N° | Guide | Thème |
 |---|---|---|
@@ -108,8 +115,9 @@ PcNETWORK/
 | 05 | `05-sauvegarde-3-2-1.md` | Stratégie de sauvegarde |
 | 06 | `06-wifi-canaux-ap-mesh.md` | Wi-Fi, canaux, AP, mesh |
 | 07 | `07-section-macos.md` | Spécificités macOS |
+| 08 | `08-petit-bureau.md` | Petit bureau, 10 postes et plus |
 
-## `scripts/` : outils de test et diagnostic
+## 🧪 `scripts/` : outils de test et diagnostic
 
 | Script | Plateforme | Fonction |
 |---|---|---|
@@ -133,7 +141,7 @@ Sous Windows, si nécessaire : `Set-ExecutionPolicy -Scope Process Bypass`.
 | `docs/*.md` | `../assets/schema-vlan.png` |
 | `docs/guides/*.md` | `../../assets/schema-vlan.png` |
 
-Attention : `docs/schemas-reseau.md` doit utiliser `../assets/...` et non `schema-etoile.png`.
+✅ `docs/schemas-reseau.md` utilise bien `../assets/...` pour référencer les images.
 
 ## Conventions
 
@@ -149,3 +157,11 @@ Attention : `docs/schemas-reseau.md` doit utiliser `../assets/...` et non `schem
 2. Nouveau schéma : placer l'image dans `assets/` et la référencer dans `docs/schemas-reseau.md`.
 3. Nouveau script : ajouter les deux versions (`.sh` et `.ps1`) dans `scripts/`, puis documenter dans `scripts/README.md` et `docs/tests-scripts.md`.
 4. Consigner le changement dans `CHANGELOG.md`.
+
+---
+
+<div align="center">
+
+[📚 Documentation](README.md) · [🏠 Accueil](../README.md) · [❓ FAQ](faq.md) · [📖 Glossaire](glossaire.md)
+
+</div>

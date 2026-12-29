@@ -1,4 +1,4 @@
-# Sécurité du réseau local
+# 🛡️ Sécurité du réseau local
 
 ## Le minimum indispensable
 
@@ -20,6 +20,14 @@
 
 Préférez un VPN : WireGuard sur le routeur ou un petit serveur, ou Tailscale pour une mise en place simple entre vos appareils. N'exposez jamais directement SMB, RDP ou l'interface d'administration du NAS sur Internet.
 
-## Sauvegardes
+## 🛟 Sauvegardes
 
 Règle 3-2-1 : trois copies des données importantes, sur deux supports différents, dont une hors du domicile ou dans le cloud. Testez une restauration de temps en temps : une sauvegarde non testée n'est qu'une hypothèse.
+
+---
+
+<div align="center">
+
+[📚 Documentation](README.md) · [🏠 Accueil](../README.md) · [❓ FAQ](faq.md) · [📖 Glossaire](glossaire.md)
+
+</div>

@@ -1,4 +1,4 @@
-# Configuration Windows
+# 🪟 Configuration Windows
 
 ## Réseau privé
 
@@ -14,7 +14,7 @@ ipconfig /all
 
 Vous devez voir une adresse du type `192.168.10.x`, une passerelle `192.168.10.1` et un serveur DHCP.
 
-## Partager un dossier
+## 📂 Partager un dossier
 
 1. Créez un dossier dédié, par exemple `C:\Partage`.
 2. Clic droit → Propriétés → Partage → Partage avancé.
@@ -24,7 +24,7 @@ Vous devez voir une adresse du type `192.168.10.x`, une passerelle `192.168.10.1
 
 Évitez le partage « Tout le monde » en écriture. N'activez pas SMB1.
 
-## Accéder à un partage
+## 📂 Accéder à un partage
 
 Dans l'Explorateur de fichiers :
 
@@ -34,3 +34,11 @@ Dans l'Explorateur de fichiers :
 ```
 
 Vous pouvez ensuite connecter un lecteur réseau pour retrouver le dossier facilement.
+
+---
+
+<div align="center">
+
+[📚 Documentation](README.md) · [🏠 Accueil](../README.md) · [❓ FAQ](faq.md) · [📖 Glossaire](glossaire.md)
+
+</div>

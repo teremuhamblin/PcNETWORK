@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# ═══════════════════════════════════════════════════════════════
+#  PcNETWORK · Diagnostic rapide (Linux / macOS)
+#  Passerelle, DNS et joignabilité — lecture seule, sans rapport.
+# ═══════════════════════════════════════════════════════════════
 # PcNETWORK - Diagnostic rapide Linux / macOS. Lecture seule, aucun rapport écrit.
 # Usage : ./check-network.sh [passerelle]
 

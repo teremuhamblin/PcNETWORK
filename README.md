@@ -1,33 +1,67 @@
-# PcNETWORK
+<div align="center">
+
+# 🌐 PcNETWORK
+
+### Le réseau local simple, rapide et sécurisé — pour la maison et le petit bureau
+
 [![CI](https://github.com/teremuhamblin/PcNETWORK/actions/workflows/ci.yml/badge.svg)](https://github.com/teremuhamblin/PcNETWORK/actions/workflows/ci.yml)
+[![Licence MPL-2.0](https://img.shields.io/badge/licence-MPL--2.0-blue.svg)](LICENSE)
+[![Documentation en français](https://img.shields.io/badge/docs-fran%C3%A7ais-0055A4.svg)](docs/README.md)
+[![PR bienvenues](https://img.shields.io/badge/PR-bienvenues-brightgreen.svg)](.github/CONTRIBUTING.md)
+[![Dernier commit](https://img.shields.io/github/last-commit/teremuhamblin/PcNETWORK?color=7c3aed)](https://github.com/teremuhamblin/PcNETWORK/commits/main)
 
-Guide pratique et recommandé pour relier plusieurs PC en réseau local (LAN), partager Internet, des fichiers et une imprimante, tout en gardant une configuration simple, rapide et sécurisée.
+**[🚀 Démarrage rapide](#-configuration-recommandée-en-résumé)** ·
+**[📚 Documentation](docs/README.md)** ·
+**[🧭 Guides](docs/guides/01-partage-imprimante-reseau.md)** ·
+**[🛠️ Scripts](scripts/README.md)** ·
+**[❓ FAQ](docs/faq.md)** ·
+**[🗺️ Roadmap](ROADMAP.md)**
 
-## Configuration recommandée en résumé
+<img src="assets/schema-etoile.png" alt="Schéma de la topologie en étoile PcNETWORK" width="720">
+
+</div>
+
+> [!TIP]
+> **Nouveau ici ?** Suivez la [checklist d'installation](docs/checklist-installation.md) pas à pas, puis lancez le [diagnostic](scripts/README.md) pour valider votre réseau en moins d'une minute.
+
+## ✨ Pourquoi PcNETWORK ?
+
+| 🎯 Objectif | 💡 La réponse PcNETWORK |
+|---|---|
+| ⚡ **Vitesse** | Ethernet Cat6 et switch Gigabit / 2,5 GbE pour les postes fixes |
+| 🛡️ **Sécurité** | WPA3, VPN plutôt que ports ouverts, VLAN pour isoler invités et objets connectés |
+| 🧩 **Simplicité** | Un seul routeur, un plan d'adressage clair, des réservations DHCP |
+| 💾 **Fiabilité** | Sauvegarde 3-2-1, onduleur pour le NAS, rapports de diagnostic |
+| 📖 **Pédagogie** | Guides illustrés, glossaire, FAQ et scripts commentés en français |
+
+## 🚀 Configuration recommandée en résumé
 
 Pour une maison ou un petit bureau, la meilleure configuration est une **topologie en étoile** :
 
-```text
-Internet
-   │
-Box / routeur  ── Wi-Fi (PC portables, téléphones, invités)
-   │
-Switch Gigabit ou 2,5 GbE
-   ├── PC 1 (câble Ethernet Cat6)
-   ├── PC 2 (câble Ethernet Cat6)
-   ├── PC 3 (câble Ethernet Cat6)
-   ├── NAS ou PC serveur de fichiers
-   └── Imprimante réseau
+```mermaid
+flowchart TD
+    NET([🌍 Internet]) --> R[📡 Box / routeur<br/>192.168.10.1]
+    R -. Wi-Fi .-> M[📱 Portables · téléphones · invités]
+    R --> S[🔀 Switch Gigabit / 2,5 GbE]
+    S --> PC1[🖥️ PC 1]
+    S --> PC2[🖥️ PC 2]
+    S --> PC3[🖥️ PC 3]
+    S --> NAS[💾 NAS / serveur de fichiers]
+    S --> IMP[🖨️ Imprimante réseau]
+    style NET fill:#0ea5e9,color:#fff
+    style R fill:#7c3aed,color:#fff
+    style S fill:#059669,color:#fff
+    style NAS fill:#d97706,color:#fff
 ```
 
-### Pourquoi cette configuration ?
+### 🤔 Pourquoi cette configuration ?
 
 - Le routeur attribue automatiquement les adresses IP avec DHCP.
 - Le switch relie les PC entre eux à pleine vitesse, sans passer par Internet pour les échanges locaux.
 - Le câble Ethernet est plus stable et plus rapide que le Wi-Fi pour les PC fixes, les jeux, les sauvegardes et les transferts de fichiers.
 - Le Wi-Fi reste réservé aux appareils mobiles et aux invités.
 
-## Matériel recommandé
+## 🧰 Matériel recommandé
 
 | Élément | Recommandation |
 |---|---|
@@ -38,9 +72,10 @@ Switch Gigabit ou 2,5 GbE
 | Wi-Fi | WPA3 si possible, sinon WPA2-AES ; jamais WEP |
 | Protection électrique | Multiprise parafoudre, et onduleur pour le NAS/serveur si les données sont importantes |
 
-Évitez les anciens hubs : ils partagent la bande passante et sont dépassés. Un switch non administrable suffit pour débuter ; un switch administrable devient utile si vous voulez des VLAN.
+> [!WARNING]
+> Évitez les anciens hubs : ils partagent la bande passante et sont dépassés. Un switch non administrable suffit pour débuter ; un switch administrable devient utile si vous voulez des VLAN.
 
-## Plan d'adressage IP recommandé
+## 🗂️ Plan d'adressage IP recommandé
 
 Utilisez un réseau privé simple, par exemple `192.168.10.0/24`.
 
@@ -58,9 +93,10 @@ Réglages à appliquer sur chaque PC en automatique :
 - Passerelle par défaut : `192.168.10.1`
 - DNS : l'adresse du routeur, ou un DNS public comme `1.1.1.1` et `9.9.9.9`
 
-> Astuce : dans l'interface du routeur, créez des **réservations DHCP** pour le NAS, l'imprimante et le PC serveur. Ils garderont toujours la même adresse, sans configuration manuelle fragile sur chaque appareil.
+> [!NOTE]
+> Dans l'interface du routeur, créez des **réservations DHCP** pour le NAS, l'imprimante et le PC serveur. Ils garderont toujours la même adresse, sans configuration manuelle fragile sur chaque appareil.
 
-## Installation pas à pas
+## 🔌 Installation pas à pas
 
 1. Placez le routeur et le switch dans un endroit ventilé, accessible, près des arrivées de câbles.
 2. Branchez un câble Ethernet entre un port LAN du routeur et le switch.
@@ -71,9 +107,9 @@ Réglages à appliquer sur chaque PC en automatique :
 7. Nommez les PC clairement : `PC-BUREAU`, `PC-SALON`, `PC-ATELIER`, `NAS-MAISON`.
 8. Étiquetez les câbles des deux côtés : cela évite de longues recherches plus tard.
 
-## Partage de fichiers
+## 📂 Partage de fichiers
 
-### Windows
+### 🪟 Windows
 
 1. Définissez le réseau comme **Privé** dans les paramètres réseau.
 2. Activez la découverte du réseau et le partage de fichiers uniquement sur le réseau privé.
@@ -84,13 +120,13 @@ Réglages à appliquer sur chaque PC en automatique :
 
 Accès depuis un autre PC : `\\PC-BUREAU\Partage` ou `\\192.168.10.20\Partage`.
 
-### Linux
+### 🐧 Linux
 
 - Pour échanger avec Windows : Samba (SMB).
 - Entre machines Linux : SSH/SFTP pour la simplicité, NFS pour un serveur de fichiers permanent.
 - Protégez SSH avec une clé, et désactivez la connexion par mot de passe si vous savez gérer les clés.
 
-## Sécurité indispensable
+## 🛡️ Sécurité indispensable
 
 - Changez le mot de passe administrateur du routeur.
 - Mettez à jour le firmware du routeur, du switch administrable et du NAS.
@@ -102,7 +138,7 @@ Accès depuis un autre PC : `\\PC-BUREAU\Partage` ou `\\192.168.10.20\Partage`.
 - Activez le pare-feu sur chaque PC et gardez le système à jour.
 - Sauvegardez selon la règle 3-2-1 : 3 copies, 2 supports différents, 1 copie hors site ou dans le cloud.
 
-## Option avancée : VLAN
+## 🧱 Option avancée : VLAN
 
 Avec un switch administrable et un routeur compatible, séparez :
 
@@ -116,7 +152,7 @@ Avec un switch administrable et un routeur compatible, séparez :
 
 Les objets connectés et les invités ne doivent pas pouvoir atteindre les PC ni le NAS, sauf règle explicite.
 
-## Tests à faire après installation
+## ✅ Tests à faire après installation
 
 Sur Windows :
 
@@ -139,7 +175,7 @@ Pour mesurer le débit réel entre deux PC, utilisez `iperf3` : un PC en serveur
 
 Des scripts de diagnostic sont fournis dans `scripts/`.
 
-## Dépannage rapide
+## 🩺 Dépannage rapide
 
 | Problème | Vérifications |
 |---|---|
@@ -150,21 +186,39 @@ Des scripts de diagnostic sont fournis dans `scripts/`.
 | Conflit d'adresse IP | Deux appareils en IP fixe identique ; revenir au DHCP + réservations |
 | Wi-Fi instable | Canal moins chargé, bande 5/6 GHz près du routeur, point d'accès filaire plutôt que répéteur |
 
-## Documentation du projet
+## 📚 Documentation du projet
 
-- [Sommaire de la documentation](docs/README.md)
-- [Checklist d'installation](docs/checklist-installation.md)
-- [Architecture](docs/architecture.md)
-- [Configuration Windows](docs/configuration-windows.md)
-- [Configuration Linux](docs/configuration-linux.md)
-- [Sécurité](docs/securite.md)
-- [Dépannage](docs/depannage.md)
-- [Guides détaillés](docs/guides/01-partage-imprimante-reseau.md) : imprimante, NAS, VLAN, VPN, sauvegarde 3-2-1, Wi-Fi et macOS
-- [Scripts de diagnostic](scripts/README.md)
-- [Tests des scripts](docs/tests-scripts.md)
-- [Feuille de route](ROADMAP.md) et [journal des modifications](CHANGELOG.md)
-- [Contribuer](.github/CONTRIBUTING.md) et [code de conduite](.github/CODE_OF_CONDUCT.md)
+| 🧭 Parcours | 📄 Document | 🎯 Pour quoi faire |
+|---|---|---|
+| 🚀 Démarrer | [Checklist d'installation](docs/checklist-installation.md) | Brancher et configurer sans rien oublier |
+| 🏗️ Comprendre | [Architecture](docs/architecture.md) | Topologie, matériel et plan d'adressage |
+| 🪟 Windows | [Configuration Windows](docs/configuration-windows.md) | Réseau privé et partage SMB |
+| 🐧 Linux | [Configuration Linux](docs/configuration-linux.md) | Samba, SSH/SFTP, NFS |
+| 🍎 macOS | [Section macOS](docs/guides/07-section-macos.md) | SMB, Time Machine, imprimante |
+| 🖨️ Imprimante | [Guide imprimante réseau](docs/guides/01-partage-imprimante-reseau.md) | IPP, AirPrint, CUPS |
+| 💾 NAS | [Guide NAS](docs/guides/02-nas-smb-sauvegardes-droits.md) | Droits, snapshots, sauvegardes |
+| 🧱 VLAN | [Guide VLAN](docs/guides/03-vlan-switch-pare-feu.md) | Segmentation et pare-feu |
+| 🔐 VPN | [Guide VPN](docs/guides/04-vpn-wireguard-tailscale.md) | WireGuard et Tailscale |
+| 🛟 Sauvegarde | [Guide 3-2-1](docs/guides/05-sauvegarde-3-2-1.md) | Ne plus jamais perdre un fichier |
+| 📶 Wi-Fi | [Guide Wi-Fi](docs/guides/06-wifi-canaux-ap-mesh.md) | Canaux, points d'accès, mesh |
+| 🏢 Bureau | [Guide petit bureau](docs/guides/08-petit-bureau.md) | 10 postes et plus |
+| 🛡️ Sécurité | [Sécurité](docs/securite.md) | Le minimum indispensable |
+| 🩺 Dépannage | [Dépannage](docs/depannage.md) | Diagnostic méthodique |
+| 🖼️ Schémas | [Schémas réseau](docs/schemas-reseau.md) | Étoile et VLAN en images |
+| 📖 Référence | [Glossaire](docs/glossaire.md) · [FAQ](docs/faq.md) · [Structure du dépôt](docs/structure.md) | Vocabulaire et réponses rapides |
+| 🛠️ Outils | [Scripts de diagnostic](scripts/README.md) · [Tests des scripts](docs/tests-scripts.md) | Vérifier et mesurer |
+| 🤝 Communauté | [Contribuer](.github/CONTRIBUTING.md) · [Code de conduite](.github/CODE_OF_CONDUCT.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) | Participer au projet |
 
-## Licence
+## ⚖️ Licence
 
 Ce projet est publié sous licence [Mozilla Public License 2.0](LICENSE).
+
+---
+
+<div align="center">
+
+**🌐 PcNETWORK** — conçu pour durer, documenté pour être partagé.
+
+⭐ Si ce guide vous a aidé, une étoile sur le dépôt fait toujours plaisir !
+
+</div>

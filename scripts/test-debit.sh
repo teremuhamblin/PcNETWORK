@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# ═══════════════════════════════════════════════════════════════
+#  PcNETWORK · Test de débit iperf3 (Linux / macOS)
+#  Une mesure, un verdict : 100 Mb/s, Gigabit ou 2,5 GbE.
+# ═══════════════════════════════════════════════════════════════
 # PcNETWORK - Test de débit iperf3 (Linux / macOS).
 # Usage : ./test-debit.sh server
 #         ./test-debit.sh client 192.168.10.20 [durée_secondes]

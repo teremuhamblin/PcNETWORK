@@ -1,7 +1,24 @@
-# Changelog
+# 📝 Changelog
 
 Toutes les modifications notables de **PcNETWORK** sont documentées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
+
+## [Non publié]
+
+### ✨ Amélioré
+
+- Refonte visuelle 2026 de tout le dépôt : badges, émojis, tableaux colorés, diagramme Mermaid, alertes GitHub et navigation entre guides.
+- README vitrine avec schéma, grille de documentation et démarrage rapide.
+
+### Ajouté
+
+- `SECURITY.md`, Dependabot pour les actions GitHub, `.editorconfig` et `.gitattributes`.
+
+### Corrigé
+
+- Chemins d'images cassés dans `docs/schemas-reseau.md`.
+- `docs/structure.md` complétée (FAQ, glossaire, guide petit bureau).
+- `actions/checkout` passé en v7 (Node.js 24) dans la CI.
 
 ## [1.1.0] - 2026-12-29
 ### Corrigé

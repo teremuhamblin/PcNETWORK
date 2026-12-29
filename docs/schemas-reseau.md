@@ -1,7 +1,15 @@
-# Schémas réseau PcNETWORK
+# 🖼️ Schémas réseau PcNETWORK
 
-## Topologie en étoile
-![Étoile](schema-etoile.png)
+## 🏗️ Topologie en étoile
+![Topologie en étoile PcNETWORK](../assets/schema-etoile.png)
 
-## Segmentation VLAN
-![VLAN](schema-vlan.png)
+## 🧱 Segmentation VLAN
+![Segmentation VLAN PcNETWORK](../assets/schema-vlan.png)
+
+---
+
+<div align="center">
+
+[📚 Documentation](README.md) · [🏠 Accueil](../README.md) · [❓ FAQ](faq.md) · [📖 Glossaire](glossaire.md)
+
+</div>

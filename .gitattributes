@@ -1,0 +1,5 @@
+# 🧾 Fins de ligne normalisées pour éviter les diffs parasites
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary

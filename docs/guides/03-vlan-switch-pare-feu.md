@@ -1,9 +1,9 @@
-# Guide VLAN détaillé (switch administrable, règles de pare-feu)
+# 🧱 Guide VLAN détaillé (switch administrable, règles de pare-feu)
 
-## 1. Pourquoi
+## 🏗️ 1. Pourquoi
 Segmenter le réseau : limiter la propagation d'une compromission, isoler IoT/invités, réduire le broadcast.
 
-## 2. Plan d'adressage exemple
+## 🗂️ 2. Plan d'adressage exemple
 | VLAN | Nom | Sous-réseau | Usage |
 |---|---|---|---|
 | 10 | LAN | 192.168.10.0/24 | PC, NAS |
@@ -12,7 +12,7 @@ Segmenter le réseau : limiter la propagation d'une compromission, isoler IoT/in
 | 40 | Serveurs/Lab | 192.168.40.0/24 | Services |
 | 99 | Management | 192.168.99.0/24 | Switchs, AP |
 
-## 3. Concepts
+## 🏗️ 3. Concepts
 - **Access (untagged)** : port pour un appareil, appartient à un VLAN.
 - **Trunk (tagged, 802.1Q)** : lien portant plusieurs VLAN (switch↔routeur, switch↔AP).
 - **PVID / VLAN natif** : VLAN des trames non taguées ; éviter d'utiliser VLAN 1.
@@ -36,10 +36,10 @@ interface gi1/0/24
  switchport trunk allowed vlan 10,20,30,40,99
 ```
 
-## 5. Routeur / pare-feu
+## 🛡️ 5. Routeur / pare-feu
 Créer une sous-interface par VLAN (ex. `eth0.20`), activer un serveur DHCP par VLAN, DNS local.
 
-## 6. Règles de pare-feu (politique : refuser par défaut inter-VLAN)
+## 🛡️ 6. Règles de pare-feu (politique : refuser par défaut inter-VLAN)
 | Source | Destination | Action |
 |---|---|---|
 | LAN (10) | Tous | Autoriser |
@@ -56,10 +56,18 @@ Alias RFC1918 : 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.
 ## 7. mDNS / AirPrint / Chromecast
 Les VLAN coupent le multicast. Activer un **repeater mDNS / Avahi** entre LAN et IoT, avec règles limitées.
 
-## 8. Tests
+## 🧪 8. Tests
 `ping`, `traceroute`, `nmap -sn 192.168.20.0/24` depuis chaque VLAN ; vérifier que Invités ne joint pas le LAN.
 
-## 9. Pièges
+## ⚠️ 9. Pièges
 - Oublier de tagger le VLAN sur le trunk.
 - Se couper l'accès au switch en modifiant le VLAN de management : garder un accès console.
 - Sauvegarder la config avant modification.
+
+---
+
+<div align="center">
+
+[⬅️ 💾 NAS](02-nas-smb-sauvegardes-droits.md) · [📚 Sommaire](../README.md) · [🏠 Accueil](../../README.md) · [🔐 VPN ➡️](04-vpn-wireguard-tailscale.md)
+
+</div>

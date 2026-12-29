@@ -1,4 +1,4 @@
-# Code de conduite
+# 💬 Code de conduite
 
 ## Notre engagement
 
@@ -25,7 +25,7 @@ Chacun débute un jour en réseau : les questions de débutant sont les bienvenu
 - Le partage de méthodes pour accéder à un réseau ou à des appareils sans autorisation
 - Toute autre conduite qui serait jugée inappropriée dans un cadre professionnel
 
-## Sécurité et usage responsable
+## 🛡️ Sécurité et usage responsable
 
 PcNETWORK est un guide pour configurer **son propre réseau**. Les contributions visant à s'introduire dans un réseau, l'espionner ou le perturber sans en être responsable sont refusées. Pour signaler une faille dans un script ou une recommandation du guide, contactez les mainteneurs en privé avant toute publication.
 

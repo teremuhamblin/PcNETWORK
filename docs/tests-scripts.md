@@ -1,4 +1,4 @@
-# Tests des scripts
+# 🧪 Tests des scripts
 
 Cochez chaque case après exécution sur la machine concernée.
 
@@ -12,7 +12,7 @@ Cochez chaque case après exécution sur la machine concernée.
 | Rapport `.txt` créé dans `scripts/rapports/` | [ ] | [ ] | [ ] | [ ] | [ ] |
 | `test-debit` serveur + client (iperf3) | [ ] | [ ] | [ ] | [ ] | [ ] |
 
-## Commandes
+## ▶️ Commandes
 
 ```powershell
 .\scripts\diagnostic-windows.ps1 -Hosts PC-BUREAU
@@ -24,3 +24,11 @@ chmod +x scripts/*.sh
 ./scripts/diagnostic-linux.sh PC-BUREAU
 ./scripts/test-debit.sh client 192.168.10.20
 ```
+
+---
+
+<div align="center">
+
+[📚 Documentation](README.md) · [🏠 Accueil](../README.md) · [❓ FAQ](faq.md) · [📖 Glossaire](glossaire.md)
+
+</div>

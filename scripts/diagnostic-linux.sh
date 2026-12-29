@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# ═══════════════════════════════════════════════════════════════
+#  PcNETWORK · Diagnostic complet (Linux / macOS)
+#  IP, vitesse négociée, passerelle, DNS, Internet + rapport texte.
+# ═══════════════════════════════════════════════════════════════
 # PcNETWORK - Diagnostic réseau Linux et macOS. Ne modifie pas la configuration ; écrit seulement son rapport dans rapports/.
 # Usage : ./diagnostic-linux.sh [-g passerelle] [-r dossier] [machine1 machine2 ...]
 

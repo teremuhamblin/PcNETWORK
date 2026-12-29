@@ -1,8 +1,8 @@
-# Documentation PcNETWORK
+# 📚 Documentation PcNETWORK
 
 Ce dossier contient la documentation détaillée du projet **PcNETWORK**. Il complète le [README principal](../README.md) avec un guide par thème pour relier plusieurs PC en réseau local (LAN), partager Internet, des fichiers et une imprimante, de façon simple, rapide et sécurisée.
 
-## Sommaire
+## 📚 Sommaire
 
 | Document | Contenu |
 |---|---|
@@ -14,7 +14,7 @@ Ce dossier contient la documentation détaillée du projet **PcNETWORK**. Il com
 | [checklist-installation.md](checklist-installation.md) | Checklist du jour d'installation et inventaire du réseau |
 | [tests-scripts.md](tests-scripts.md) | Tableau de tests manuels des scripts par système |
 
-## Guides détaillés
+## 📚 Guides détaillés
 
 | Guide | Contenu |
 |---|---|
@@ -25,6 +25,16 @@ Ce dossier contient la documentation détaillée du projet **PcNETWORK**. Il com
 | [05-sauvegarde-3-2-1.md](guides/05-sauvegarde-3-2-1.md) | Stratégie de sauvegarde 3-2-1 |
 | [06-wifi-canaux-ap-mesh.md](guides/06-wifi-canaux-ap-mesh.md) | Canaux Wi-Fi, points d'accès filaires et mesh |
 | [07-section-macos.md](guides/07-section-macos.md) | Réseau, imprimante, SMB, Time Machine et VPN sous macOS |
+| [08-petit-bureau.md](guides/08-petit-bureau.md) | Petit bureau : 10 postes et plus, annuaire, PRA |
+
+## 📖 Référence
+
+| Document | Contenu |
+|---|---|
+| [faq.md](faq.md) | Questions fréquentes |
+| [glossaire.md](glossaire.md) | Vocabulaire réseau expliqué simplement |
+| [schemas-reseau.md](schemas-reseau.md) | Schémas illustrés : étoile et VLAN |
+| [structure.md](structure.md) | Arborescence du dépôt et conventions |
 
 ## Ordre de lecture conseillé
 
@@ -33,7 +43,7 @@ Ce dossier contient la documentation détaillée du projet **PcNETWORK**. Il com
 3. **Sécurité** : appliquer les réglages indispensables.
 4. **Dépannage** : à consulter en cas de problème ou pour valider l'installation.
 
-## Résumé de la configuration recommandée
+## 🎯 Résumé de la configuration recommandée
 
 ```text
 Internet
@@ -54,7 +64,7 @@ Réseau privé de référence : `192.168.10.0/24`, avec le routeur en `192.168.1
 | DHCP (PC et téléphones) | `192.168.10.100` à `192.168.10.199` |
 | Tests et invités | `192.168.10.200` à `192.168.10.254` |
 
-## Règles à retenir
+## ✨ Règles à retenir
 
 - Privilégier le câble Ethernet pour les PC fixes, et le Wi-Fi pour les appareils mobiles et les invités.
 - Utiliser des réservations DHCP plutôt que des IP fixes configurées à la main.
@@ -62,7 +72,7 @@ Réseau privé de référence : `192.168.10.0/24`, avec le routeur en `192.168.1
 - Préférer un VPN (WireGuard, Tailscale) à une redirection de port.
 - Appliquer la règle de sauvegarde 3-2-1.
 
-## Diagnostic rapide
+## 🧪 Diagnostic rapide
 
 ```powershell
 # Windows
@@ -87,7 +97,7 @@ Les scripts de diagnostic se trouvent dans le dossier [`scripts/`](../scripts/) 
 - Un fichier Markdown par thème, rédigé en français.
 - Les commandes sont données pour Windows (PowerShell) et Linux/macOS (bash).
 
-## Licence
+## ⚖️ Licence
 
 Ce projet est publié sous licence [Mozilla Public License 2.0](../LICENSE).
 

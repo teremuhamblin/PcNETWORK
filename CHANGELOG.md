@@ -3,25 +3,18 @@
 Toutes les modifications notables de **PcNETWORK** sont documentées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [1.1.0] - 2026-12-29
 
 ### ✨ Amélioré
 
-- Refonte visuelle 2026 de tout le dépôt : badges, émojis, tableaux colorés, diagramme Mermaid, alertes GitHub et navigation entre guides.
+- Refonte visuelle 2026 de tout le dépôt : badges, émojis, tableaux, diagramme Mermaid, alertes GitHub et navigation entre guides.
 - README vitrine avec schéma, grille de documentation et démarrage rapide.
-
-### Ajouté
-
-- `.github/SECURITY.md`, Dependabot pour les actions GitHub, `.editorconfig` et `.gitattributes`.
+- `docs/structure.md` mise à jour : arborescence complète et conventions de version.
 
 ### Corrigé
 
 - Chemins d'images cassés dans `docs/schemas-reseau.md`.
-- `docs/structure.md` complétée (FAQ, glossaire, guide petit bureau).
 - `actions/checkout` passé en v7 (Node.js 24) dans la CI.
-
-## [1.1.0] - 2026-12-29
-### Corrigé
 
 - Licence harmonisée avec le fichier `LICENSE` (Mozilla Public License 2.0).
 - Liens internes de `CONTRIBUTING.md`, des sommaires et de la documentation.
@@ -34,6 +27,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - Checklist d'installation avec inventaire du réseau.
 - Modèles d'issues et de pull request.
 - Intégration continue : vérification des liens Markdown internes, ShellCheck et PSScriptAnalyzer.
+- `.github/SECURITY.md`, Dependabot pour les actions GitHub, `.editorconfig` et `.gitattributes`.
 
 ## [1.0.0] - 2026-12-29
 ### Ajouté

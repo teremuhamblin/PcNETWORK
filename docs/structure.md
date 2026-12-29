@@ -1,6 +1,8 @@
 # 🗂️ Structure du dépôt PcNETWORK
 
 > Document de référence de l'arborescence du dépôt : rôle de chaque dossier et fichier, conventions et chemins relatifs.
+>
+> 📦 **Version actuelle : v1.1.0** · 🗂️ **46 fichiers** · 🌐 Documentation en français · ⚖️ Licence MPL-2.0
 
 ## 🏗️ Vue d'ensemble
 
@@ -53,6 +55,8 @@ PcNETWORK/
 │   ├── diagnostic-windows.ps1
 │   ├── test-debit.ps1
 │   └── test-debit.sh
+├── .editorconfig
+├── .gitattributes
 ├── .gitignore
 ├── CHANGELOG.md
 ├── LICENSE
@@ -60,7 +64,7 @@ PcNETWORK/
 └── ROADMAP.md
 ```
 
-## Racine du dépôt
+## 🏠 Racine du dépôt
 
 | Fichier | Rôle |
 |---|---|
@@ -69,8 +73,10 @@ PcNETWORK/
 | `ROADMAP.md` | Évolutions prévues et priorités. |
 | `LICENSE` | Licence d'utilisation et de redistribution. |
 | `.gitignore` | Exclusions Git (rapports générés, fichiers temporaires, secrets). |
+| `.editorconfig` | Style d'édition unifié : UTF-8, fins de ligne LF, indentation 2 espaces. |
+| `.gitattributes` | Normalisation des fins de ligne et fichiers binaires (images). |
 
-## `.github/` : collaboration et automatisation
+## 🤝 `.github/` : collaboration et automatisation
 
 | Élément | Rôle |
 |---|---|
@@ -83,7 +89,7 @@ PcNETWORK/
 | `SECURITY.md` | Politique de sécurité et signalement privé des failles. |
 | `dependabot.yml` | Mises à jour automatiques des actions GitHub. |
 
-## `assets/` : ressources visuelles
+## 🎨 `assets/` : ressources visuelles
 
 - `schema-etoile.png` : topologie en étoile (routeur, switch, postes, AP).
 - `schema-vlan.png` : segmentation VLAN (10, 20, 30, 40, 99) et règles inter-VLAN.
@@ -137,7 +143,7 @@ PcNETWORK/
 Droits d'exécution sous Linux/macOS : `chmod +x scripts/*.sh`.
 Sous Windows, si nécessaire : `Set-ExecutionPolicy -Scope Process Bypass`.
 
-## Chemins relatifs des images
+## 🖼️ Chemins relatifs des images
 
 | Depuis | Chemin vers une image |
 |---|---|
@@ -147,20 +153,23 @@ Sous Windows, si nécessaire : `Set-ExecutionPolicy -Scope Process Bypass`.
 
 ✅ `docs/schemas-reseau.md` utilise bien `../assets/...` pour référencer les images.
 
-## Conventions
+## 📐 Conventions
 
 - **Nommage** : minuscules, tirets, sans accents ni espaces ; guides préfixés `NN-`.
 - **Langue** : documentation en français ; commentaires de scripts concis.
 - **Commits** : messages clairs, par exemple `docs: ajout guide VLAN`, `fix: script check-network`.
 - **Rapports** : ne jamais versionner de rapports contenant IP, noms d'hôtes ou identifiants ; ajouter `scripts/rapports/*` à `.gitignore` avec l'exception `!scripts/rapports/.gitkeep`.
 - **Dossiers vides** : conservés via `.gitkeep`.
+- **Versions** : [SemVer](https://semver.org/lang/fr/) — chaque version publiée a son tag, sa release GitHub, son milestone et son entrée dans `CHANGELOG.md` (ex. **v1.1.0**).
+- **CI** : chaque push sur `main` vérifie les liens Markdown internes, ShellCheck et PSScriptAnalyzer.
 
-## Ajouter un contenu
+## ➕ Ajouter un contenu
 
 1. Nouveau guide : créer `docs/guides/NN-sujet.md`, puis l'ajouter à `docs/README.md`.
 2. Nouveau schéma : placer l'image dans `assets/` et la référencer dans `docs/schemas-reseau.md`.
 3. Nouveau script : ajouter les deux versions (`.sh` et `.ps1`) dans `scripts/`, puis documenter dans `scripts/README.md` et `docs/tests-scripts.md`.
 4. Consigner le changement dans `CHANGELOG.md`.
+5. Mettre à jour ce document (`docs/structure.md`) si l'arborescence change.
 
 ---
 

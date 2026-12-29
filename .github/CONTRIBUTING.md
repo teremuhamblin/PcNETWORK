@@ -16,18 +16,18 @@ Merci de votre intérêt pour **PcNETWORK** ! Ce projet est un guide pratique po
 
 ## Types de contributions
 
-- [ ] Corriger une faute, un lien cassé ou une information inexacte
-- [ ] Rédiger ou améliorer un fichier de `docs/`
-- [ ] Ajouter ou améliorer un script de `scripts/`
-- [ ] Tester les scripts sur un système et remplir `docs/tests-scripts.md`
-- [ ] Ajouter un schéma réseau
-- [ ] Traduire la documentation
+- Corriger une faute, un lien cassé ou une information inexacte
+- Rédiger ou améliorer un fichier de `docs/`
+- Ajouter ou améliorer un script de `scripts/`
+- Tester les scripts sur un système et remplir `docs/tests-scripts.md`
+- Ajouter un schéma réseau
+- Traduire la documentation
 
-Les chantiers prévus sont listés dans [ROADMAP.md](ROADMAP.md).
+Les chantiers prévus sont listés dans [ROADMAP.md](../ROADMAP.md).
 
 ## Avant de commencer
 
-1. Lisez le [README](README.md) et la [documentation](docs/README.md).
+1. Lisez le [README](../README.md) et la [documentation](../docs/README.md).
 2. Consultez les [issues](https://github.com/teremuhamblin/PcNETWORK/issues) existantes pour éviter les doublons.
 3. Pour un changement important, ouvrez d'abord une issue afin d'en discuter.
 
@@ -76,7 +76,7 @@ Préfixes de branche conseillés : `docs/`, `script/`, `fix/`, `feat/`.
 
 ## Conventions pour les scripts
 
-- **Lecture seule** : un script de diagnostic ne modifie ni la configuration réseau, ni le pare-feu, ni les partages.
+- **Lecture seule** : un script de diagnostic ne modifie ni la configuration réseau, ni le pare-feu, ni les partages ; il peut seulement écrire son rapport dans `scripts/rapports/`.
 - Pas de mot de passe, de jeton ou d'identifiant écrit en dur.
 - Valeurs par défaut cohérentes avec le plan d'adressage, modifiables par paramètre.
 - Messages de sortie en français, avec les préfixes `[OK]`, `[WARN]` et `[ECHEC]`.
@@ -123,4 +123,4 @@ feat(scripts): ajouter l'export du rapport en texte
 
 ## Licence
 
-En contribuant, vous acceptez que votre contribution soit publiée sous la même licence que le projet : usage libre à titre personnel ou pédagogique.
+En contribuant, vous acceptez que votre contribution soit publiée sous la même licence que le projet : [Mozilla Public License 2.0](../LICENSE).

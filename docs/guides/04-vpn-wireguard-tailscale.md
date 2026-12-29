@@ -28,7 +28,7 @@ PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING 
 PublicKey = <clé_publique_client>
 AllowedIPs = 10.8.0.2/32
 ```
-Activer le routage : `net.ipv4.ip_forward=1` dans `/etc/sysctl.conf`.
+Activer le routage : `net.ipv4.ip_forward=1` dans un fichier de `/etc/sysctl.d/`, puis `sudo sysctl --system`. Remplacez `eth0` par le nom réel de l'interface vers Internet (`ip route`), et notez que les règles `iptables` ci-dessus peuvent devoir être adaptées si votre système utilise nftables.
 ```bash
 sudo systemctl enable --now wg-quick@wg0
 ```
@@ -50,7 +50,7 @@ PersistentKeepalive = 25
 Box/routeur : rediriger UDP 51820 vers le serveur. Prévoir DNS dynamique si IP changeante. Attention au CGNAT (pas de redirection possible) : utiliser Tailscale.
 
 ## 4. Tailscale
-1. Installer : `curl -fsSL https://tailscale.com/install.sh | sh` puis `sudo tailscale up`.
+1. Installer Tailscale depuis le paquet officiel de votre distribution ou le site de l'éditeur. Si vous utilisez le script d'installation officiel, téléchargez-le et relisez-le avant de l'exécuter plutôt que de le passer directement à un shell. Puis : `sudo tailscale up`.
 2. Se connecter avec un compte (Google, Microsoft, GitHub…).
 3. Chaque appareil reçoit une IP `100.x.y.z` et un nom MagicDNS.
 4. **Subnet router** (accéder à tout le LAN) :

@@ -3,32 +3,30 @@
 Toutes les modifications notables de **PcNETWORK** sont documentées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
-## [1.1.0] - 2026-12-29
-### À faire
-- [ ] Rédiger les fichiers de `docs/`
-- [ ] Ajouter les scripts de diagnostic dans `scripts/`
-- [ ] Ajouter `CONTRIBUTING.md`
+## [Non publié]
+
+### Corrigé
+
+- Licence harmonisée avec le fichier `LICENSE` (Mozilla Public License 2.0).
+- Liens internes de `CONTRIBUTING.md`, des sommaires et de la documentation.
+- Plans VLAN et exemples d'adresses IP harmonisés sur `192.168.10.0/24`.
+- `ROADMAP.md` alignée sur l'état réel du dépôt.
+- Scripts de diagnostic et de test de débit fiabilisés : paramètres validés, codes de sortie, un seul test iperf3 par mesure et messages accentués.
+
+### Ajouté
+
+- Checklist d'installation avec inventaire du réseau.
+- Modèles d'issues et de pull request.
+- Intégration continue : vérification des liens Markdown internes, ShellCheck et PSScriptAnalyzer.
 
 ## [1.0.0] - 2026-12-29
-### Ajouté
-- [x] README principal avec la configuration recommandée en topologie en étoile
-- [x] Section « Pourquoi cette configuration ? » (DHCP, switch, Ethernet, Wi-Fi)
-- [x] Tableau du matériel recommandé
-- [x] Plan d'adressage IP `192.168.10.0/24` et conseil sur les réservations DHCP
-- [x] Installation pas à pas en 8 étapes
-- [x] Partage de fichiers sous Windows (réseau privé, droits, SMB1 interdit)
-- [x] Partage de fichiers sous Linux (Samba, SSH/SFTP, NFS)
-- [x] Section sécurité (routeur, Wi-Fi, UPnP, VPN, pare-feu, règle 3-2-1)
-- [x] Option avancée VLAN (10, 20, 30, 40)
-- [x] Tests après installation (`ipconfig`, `ip a`, `ping`, `iperf3`)
-- [x] Tableau de dépannage rapide
-- [x] Liens vers la documentation détaillée
-- [x] `docs/README.md`
-- [x] `scripts/README.md`
-- [x] `ROADMAP.md` et `CHANGELOG.md`
-- [x] Licence : usage personnel ou pédagogique
 
->>PcNETWORK Version:
-- https://github.com/teremuhamblin/PcNETWORK/compare/v1.0.0...HEAD
-[1.0.0]:
-- https://github.com/teremuhamblin/PcNETWORK/releases/tag/v1.0.0
+### Ajouté
+
+- README principal avec la configuration recommandée en topologie en étoile.
+- Matériel recommandé et plan d'adressage IP `192.168.10.0/24`.
+- Installation pas à pas, partage de fichiers Windows et Linux.
+- Sécurité, option VLAN, tests après installation et dépannage rapide.
+- Documentation détaillée dans `docs/` et guides thématiques.
+- Scripts de diagnostic et de test de débit dans `scripts/`.
+- `ROADMAP.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, code de conduite et licence MPL-2.0.

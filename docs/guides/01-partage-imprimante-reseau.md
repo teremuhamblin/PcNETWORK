@@ -7,8 +7,8 @@
 
 ## 2. Préparation
 1. Connecter l'imprimante (Ethernet de préférence).
-2. Lui réserver une **IP fixe** (réservation DHCP sur le routeur par adresse MAC), ex. `192.168.1.50`.
-3. Noter le nom d'hôte et l'IP ; tester via `http://192.168.1.50` (interface web).
+2. Lui réserver une adresse stable par **réservation DHCP** sur le routeur (par adresse MAC), dans la plage des équipements fixes, ex. `192.168.10.50`.
+3. Noter le nom d'hôte et l'IP ; tester via `http://192.168.10.50` (interface web).
 
 ## 3. Windows
 1. Paramètres > Bluetooth et appareils > Imprimantes et scanners > Ajouter.
@@ -25,14 +25,14 @@ sudo usermod -aG lpadmin $USER
 Protocoles courants : `ipp://IP/ipp/print`, `socket://IP:9100`.
 
 ## 5. macOS
-Voir la section macOS (07) : Réglages Système > Imprimantes > ajouter par IP (IPP / AirPrint).
+Voir la [section macOS](07-section-macos.md) : Réglages Système > Imprimantes > ajouter par IP (IPP / AirPrint).
 
 ## 6. Smartphones
 - AirPrint (iOS/macOS) et Mopria / Service d'impression par défaut (Android) fonctionnent si l'imprimante est sur le même réseau/VLAN (mDNS autorisé).
 
 ## 7. Dépannage
 - Imprimante introuvable : vérifier même sous-réseau, pare-feu, mDNS/Bonjour entre VLAN.
-- Travaux bloqués : redémarrer le spouleur (`net stop spooler && net start spooler`).
+- Travaux bloqués : redémarrer le spouleur d'impression depuis un terminal administrateur (`net stop spooler` puis `net start spooler`).
 - Port 9100 (RAW), 631 (IPP), 515 (LPD) : à ouvrir si VLAN séparé.
 
 ## 8. Sécurité

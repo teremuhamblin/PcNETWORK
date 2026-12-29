@@ -11,6 +11,20 @@ Ce dossier contient la documentation détaillée du projet **PcNETWORK**. Il com
 | [configuration-linux.md](configuration-linux.md) | Samba, SSH/SFTP, NFS, sécurisation de SSH |
 | [securite.md](securite.md) | Routeur, Wi-Fi, pare-feu, VPN, sauvegardes 3-2-1 |
 | [depannage.md](depannage.md) | Diagnostic des pannes courantes, tests réseau, `iperf3` |
+| [checklist-installation.md](checklist-installation.md) | Checklist du jour d'installation et inventaire du réseau |
+| [tests-scripts.md](tests-scripts.md) | Tableau de tests manuels des scripts par système |
+
+## Guides détaillés
+
+| Guide | Contenu |
+|---|---|
+| [01-partage-imprimante-reseau.md](guides/01-partage-imprimante-reseau.md) | Imprimante réseau, CUPS, AirPrint, dépannage |
+| [02-nas-smb-sauvegardes-droits.md](guides/02-nas-smb-sauvegardes-droits.md) | NAS, SMB, droits, snapshots et sauvegardes |
+| [03-vlan-switch-pare-feu.md](guides/03-vlan-switch-pare-feu.md) | VLAN, switch administrable et règles de pare-feu |
+| [04-vpn-wireguard-tailscale.md](guides/04-vpn-wireguard-tailscale.md) | Accès distant par WireGuard ou Tailscale |
+| [05-sauvegarde-3-2-1.md](guides/05-sauvegarde-3-2-1.md) | Stratégie de sauvegarde 3-2-1 |
+| [06-wifi-canaux-ap-mesh.md](guides/06-wifi-canaux-ap-mesh.md) | Canaux Wi-Fi, points d'accès filaires et mesh |
+| [07-section-macos.md](guides/07-section-macos.md) | Réseau, imprimante, SMB, Time Machine et VPN sous macOS |
 
 ## Ordre de lecture conseillé
 
@@ -75,6 +89,6 @@ Les scripts de diagnostic se trouvent dans le dossier [`scripts/`](../scripts/) 
 
 ## Licence
 
-Projet de documentation libre d'utilisation pour un usage personnel ou pédagogique.
+Ce projet est publié sous licence [Mozilla Public License 2.0](../LICENSE).
 
 

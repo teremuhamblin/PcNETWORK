@@ -3,7 +3,9 @@
 # Usage : ./test-debit.sh server
 #         ./test-debit.sh client 192.168.10.20 [durée_secondes]
 
-MODE="$1"; SERVER="$2"; DURATION="${3:-10}"
+MODE="${1:-}"
+SERVER="${2:-}"
+DURATION="${3:-10}"
 REPORT_DIR="$(cd "$(dirname "$0")" && pwd)/rapports"
 
 if ! command -v iperf3 >/dev/null 2>&1; then
@@ -18,11 +20,28 @@ case "$MODE" in
     echo "Serveur iperf3 en écoute (port 5201). Ctrl+C pour arrêter."
     exec iperf3 -s ;;
   client)
-    [ -z "$SERVER" ] && { echo "Usage: $0 client <ip> [durée]"; exit 1; }
+    if [ -z "$SERVER" ]; then
+      echo "Usage: $0 client <ip> [durée]" >&2
+      exit 2
+    fi
+    case "$DURATION" in
+      ''|*[!0-9]*)
+        echo "Durée invalide : indiquez un nombre entier de secondes (1 à 300)." >&2
+        exit 2 ;;
+    esac
+    if [ "$DURATION" -lt 1 ] || [ "$DURATION" -gt 300 ]; then
+      echo "Durée invalide : indiquez un nombre entier de secondes (1 à 300)." >&2
+      exit 2
+    fi
     mkdir -p "$REPORT_DIR"
     FILE="$REPORT_DIR/debit-$(uname -s | tr '[:upper:]' '[:lower:]')-$(date +%Y%m%d-%H%M%S).txt"
-    iperf3 -c "$SERVER" -t "$DURATION" | tee "$FILE"
-    BPS="$(iperf3 -c "$SERVER" -t 3 -f m 2>/dev/null | awk '/receiver/{print int($7)}' | tail -1)"
+    if ! OUT="$(iperf3 -c "$SERVER" -t "$DURATION" -f m 2>&1)"; then
+      printf '%s\n' "$OUT" | tee "$FILE"
+      echo "[ECHEC] Le test iperf3 a échoué (serveur lancé sur $SERVER ? pare-feu ?)." >&2
+      exit 1
+    fi
+    printf '%s\n' "$OUT" | tee "$FILE"
+    BPS="$(printf '%s\n' "$OUT" | awk '/receiver/ {print int($7)}' | tail -1)"
     if [ -n "$BPS" ]; then
       if   [ "$BPS" -ge 2000 ]; then V="2,5 GbE OK"
       elif [ "$BPS" -ge 800 ];  then V="Gigabit OK"
@@ -32,5 +51,7 @@ case "$MODE" in
       echo "Débit mesuré : $BPS Mb/s -> $V" | tee -a "$FILE"
     fi
     echo "Rapport enregistré : $FILE" ;;
-  *) echo "Usage: $0 server | client <ip> [durée]"; exit 1 ;;
+  *)
+    echo "Usage: $0 server | client <ip> [durée]" >&2
+    exit 2 ;;
 esac

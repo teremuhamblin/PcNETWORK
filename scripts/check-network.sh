@@ -1,32 +1,60 @@
 #!/usr/bin/env bash
-# PcNETWORK - diagnostic reseau Linux / macOS
+# PcNETWORK - Diagnostic rapide Linux / macOS. Lecture seule, aucun rapport écrit.
+# Usage : ./check-network.sh [passerelle]
+
 set -u
+GATEWAY="${1:-}"
+FAIL=0
+OS="$(uname -s)"
+
+do_ping() {
+  if [ "$OS" = "Darwin" ]; then ping -c 2 -t 3 "$1" >/dev/null 2>&1
+  else ping -c 2 -W 2 "$1" >/dev/null 2>&1; fi
+}
 
 echo "=== Adresses IP ==="
 if command -v ip >/dev/null 2>&1; then
   ip -brief address
+elif command -v ifconfig >/dev/null 2>&1; then
+  ifconfig | grep -E "inet |flags=" || true
 else
-  ifconfig | grep -E "inet |flags="
+  echo "[ECHEC] Ni ip ni ifconfig disponibles."
+  FAIL=1
 fi
 
 echo
-echo "=== Passerelle par defaut ==="
-if command -v ip >/dev/null 2>&1; then
-  gateway="$(ip route | awk '/^default/ {print $3; exit}')"
-else
-  gateway="$(route -n get default 2>/dev/null | awk '/gateway:/ {print $2}')"
+echo "=== Passerelle par défaut ==="
+if [ -z "$GATEWAY" ]; then
+  if command -v ip >/dev/null 2>&1; then
+    GATEWAY="$(ip route 2>/dev/null | awk '/^default/ {print $3; exit}')"
+  elif [ "$OS" = "Darwin" ]; then
+    GATEWAY="$(route -n get default 2>/dev/null | awk '/gateway:/ {print $2}')"
+  fi
 fi
 
-if [ -n "${gateway:-}" ]; then
-  echo "Passerelle : $gateway"
-  ping -c 4 "$gateway"
+if [ -n "$GATEWAY" ]; then
+  echo "Passerelle : $GATEWAY"
+  if do_ping "$GATEWAY"; then echo "[OK]    La passerelle répond au ping."
+  else echo "[ECHEC] La passerelle ne répond pas au ping."; FAIL=1; fi
 else
-  echo "Aucune passerelle par defaut trouvee."
+  echo "[ECHEC] Aucune passerelle par défaut trouvée."
+  FAIL=1
 fi
 
 echo
-echo "=== Resolution DNS ==="
-ping -c 2 example.com || true
+echo "=== Résolution DNS ==="
+if command -v getent >/dev/null 2>&1; then
+  getent hosts example.com >/dev/null 2>&1; R=$?
+elif command -v dscacheutil >/dev/null 2>&1; then
+  [ -n "$(dscacheutil -q host -a name example.com)" ]; R=$?
+elif command -v nslookup >/dev/null 2>&1; then
+  nslookup example.com >/dev/null 2>&1; R=$?
+else
+  R=1
+fi
+if [ "$R" -eq 0 ]; then echo "[OK]    Résolution DNS de example.com réussie."
+else echo "[ECHEC] Résolution DNS de example.com impossible."; FAIL=1; fi
 
 echo
-echo "Diagnostic termine."
+echo "Diagnostic terminé."
+exit "$FAIL"

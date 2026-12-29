@@ -49,7 +49,7 @@ Créer une sous-interface par VLAN (ex. `eth0.20`), activer un serveur DHCP par 
 | Invités (30) | WAN seul (DNS+80/443) | Autoriser |
 | Invités (30) | RFC1918 (privé) | Bloquer |
 | Tous | Management (99) | Bloquer sauf admin PC |
-Règle « established/related » en tête pour autoriser les réponses.
+Autorisez en tête les réponses aux connexions déjà établies (« established/related »), puis appliquez les règles ci-dessus ; tout le reste inter-VLAN est refusé.
 
 Alias RFC1918 : 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.
 

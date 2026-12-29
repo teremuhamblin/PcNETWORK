@@ -27,7 +27,7 @@ Chacun débute un jour en réseau : les questions de débutant sont les bienvenu
 
 ## Sécurité et usage responsable
 
-PcNETWORK est un guide pour configurer **son propre réseau**. Les contributions visant à intrusionner, espionner ou perturber un réseau dont vous n'êtes pas responsable sont refusées. Pour signaler une faille dans un script ou une recommandation du guide, contactez les mainteneurs en privé avant toute publication.
+PcNETWORK est un guide pour configurer **son propre réseau**. Les contributions visant à s'introduire dans un réseau, l'espionner ou le perturber sans en être responsable sont refusées. Pour signaler une faille dans un script ou une recommandation du guide, contactez les mainteneurs en privé avant toute publication.
 
 ## Périmètre
 
@@ -45,7 +45,7 @@ Ils expliquent leur décision lorsque c'est approprié.
 
 ## Signaler un problème
 
-Pour signaler un comportement inacceptable, écrivez à : **VOTRE-EMAIL@exemple.com**
+Pour signaler un comportement inacceptable, contactez le mainteneur du projet via son [profil GitHub](https://github.com/teremuhamblin), en privé lorsque le sujet est sensible.
 
 Tous les signalements sont examinés avec sérieux, de manière confidentielle. Les mainteneurs respectent la vie privée de la personne qui signale.
 

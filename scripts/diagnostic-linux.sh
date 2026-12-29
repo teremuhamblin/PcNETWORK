@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# PcNETWORK - Diagnostic réseau Linux et macOS. Lecture seule.
+# PcNETWORK - Diagnostic réseau Linux et macOS. Ne modifie pas la configuration ; écrit seulement son rapport dans rapports/.
 # Usage : ./diagnostic-linux.sh [-g passerelle] [-r dossier] [machine1 machine2 ...]
 
-GATEWAY="192.168.10.1"
+GATEWAY=""
 DNS_TEST="example.com"
 INTERNET_IP="1.1.1.1"
 REPORT_DIR="$(cd "$(dirname "$0")" && pwd)/rapports"
@@ -58,7 +58,7 @@ done <<< "$IPS"
 
 title "2. Vitesse négociée"
 if [ "$OS" = "Darwin" ]; then
-  for IFACE in $(networksetup -listallhardwareports | awk '/Device:/{print $2}'); do
+  while read -r IFACE; do
     MEDIA="$(ifconfig "$IFACE" 2>/dev/null | awk '/media:/{$1="";print}')"
     STATUS="$(ifconfig "$IFACE" 2>/dev/null | awk '/status:/{print $2}')"
     [ "$STATUS" = "active" ] || continue
@@ -66,13 +66,14 @@ if [ "$OS" = "Darwin" ]; then
       *10baseT*|*"100baseTX"*) warn "$IFACE :$MEDIA : vitesse faible" ;;
       *) ok "$IFACE :$MEDIA" ;;
     esac
-  done
+  done < <(networksetup -listallhardwareports | awk '/Device:/{print $2}')
 else
-  for IFACE in $(ls /sys/class/net); do
+  for IFACE_PATH in /sys/class/net/*; do
+    IFACE="$(basename "$IFACE_PATH")"
     [ "$IFACE" = "lo" ] && continue
-    [ "$(cat /sys/class/net/$IFACE/operstate 2>/dev/null)" = "up" ] || continue
-    if [ -d "/sys/class/net/$IFACE/wireless" ]; then ok "$IFACE : Wi-Fi"; continue; fi
-    SPEED="$(cat /sys/class/net/$IFACE/speed 2>/dev/null)"
+    [ "$(cat "$IFACE_PATH/operstate" 2>/dev/null)" = "up" ] || continue
+    if [ -d "$IFACE_PATH/wireless" ]; then ok "$IFACE : Wi-Fi"; continue; fi
+    SPEED="$(cat "$IFACE_PATH/speed" 2>/dev/null)"
     if [ -n "$SPEED" ] && [ "$SPEED" -gt 0 ] 2>/dev/null; then
       if [ "$SPEED" -le 100 ]; then warn "$IFACE : $SPEED Mb/s (câble Cat5 ou port 100 Mb/s ?)"
       else ok "$IFACE : $SPEED Mb/s"; fi
@@ -86,6 +87,7 @@ title "3. Passerelle"
 if [ "$OS" = "Darwin" ]; then DETECTED="$(route -n get default 2>/dev/null | awk '/gateway/{print $2}')"
 else DETECTED="$(ip route 2>/dev/null | awk '/^default/{print $3; exit}')"; fi
 say "Passerelle détectée : ${DETECTED:-aucune}"
+[ -z "$GATEWAY" ] && GATEWAY="${DETECTED:-192.168.10.1}"
 if do_ping "$GATEWAY"; then ok "Passerelle $GATEWAY répond au ping"
 else ko "Passerelle $GATEWAY injoignable (mauvais sous-réseau ou câble défectueux)"; fi
 
@@ -95,15 +97,15 @@ else say "Serveurs DNS : $(awk '/^nameserver/{print $2}' /etc/resolv.conf 2>/dev
 if command -v getent >/dev/null 2>&1; then getent hosts "$DNS_TEST" >/dev/null 2>&1; R=$?
 elif command -v dscacheutil >/dev/null 2>&1; then [ -n "$(dscacheutil -q host -a name "$DNS_TEST")" ]; R=$?
 else nslookup "$DNS_TEST" >/dev/null 2>&1; R=$?; fi
-[ $R -eq 0 ] && ok "Résolution DNS de $DNS_TEST réussie" || ko "Résolution DNS de $DNS_TEST impossible"
+if [ "$R" -eq 0 ]; then ok "Résolution DNS de $DNS_TEST réussie"; else ko "Résolution DNS de $DNS_TEST impossible"; fi
 
 title "5. Internet"
-do_ping "$INTERNET_IP" && ok "Internet joignable ($INTERNET_IP)" || ko "Internet injoignable ($INTERNET_IP)"
+if do_ping "$INTERNET_IP"; then ok "Internet joignable ($INTERNET_IP)"; else ko "Internet injoignable ($INTERNET_IP)"; fi
 
 if [ ${#HOSTS[@]} -gt 0 ]; then
   title "6. Machines du réseau"
   for H in "${HOSTS[@]}"; do
-    do_ping "$H" && ok "$H répond" || ko "$H injoignable (découverte ? pare-feu ? même sous-réseau ?)"
+        if do_ping "$H"; then ok "$H répond"; else ko "$H injoignable (découverte ? pare-feu ? même sous-réseau ?)"; fi
   done
 fi
 

@@ -21,7 +21,7 @@ Plusieurs AP reliés en **Ethernet** à un switch valent mieux que du mesh sans 
 3. Même SSID et mot de passe, même sécurité, itinérance (802.11k/v/r).
 4. Désactiver le DHCP sur les AP ; mode AP (pas routeur).
 5. Un SSID par VLAN (LAN, IoT, Invités), trunk vers l'AP.
-6. Plan de canaux : AP1 ch.1/36, AP2 ch.6/52, AP3 ch.11/100, etc.
+6. Plan de canaux d'exemple en 20 MHz : AP1 canaux 1/36, AP2 canaux 6/44, AP3 canaux 11/48. Avec des canaux 5 GHz de 40 ou 80 MHz, espacez davantage les points d'accès et évitez les canaux DFS si les coupures radar posent problème.
 
 ## 4. Mesh
 - À utiliser quand le câblage est impossible.

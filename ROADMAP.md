@@ -22,7 +22,7 @@ Feuille de route du projet **PcNETWORK**. Légende : `[x]` terminé, `[ ]` à fa
 - [x] `docs/configuration-linux.md`
 - [x] `docs/securite.md`
 - [x] `docs/depannage.md`
-- [x] Ajouter des schémas réseau (étoile, VLAN)
+- [ ] Ajouter des schémas graphiques réseau (étoile, VLAN)
 - [x] Relecture et vérification de tous les liens internes
 
 ## Phase 3 : Scripts de diagnostic (`scripts/`)
@@ -34,7 +34,7 @@ Feuille de route du projet **PcNETWORK**. Légende : `[x]` terminé, `[ ]` à fa
 - [x] Détection d'une adresse `169.254.x.x`
 - [x] Contrôle de la vitesse négociée de la carte réseau
 - [x] Export du rapport en fichier texte
-- [x] Tests des scripts sur Windows 10/11, Debian/Ubuntu et macOS
+- [ ] Tests des scripts sur Windows 10/11, Debian/Ubuntu et macOS (voir `docs/tests-scripts.md`)
 
 ## Phase 4 : Contenu avancé
 
@@ -50,14 +50,14 @@ Feuille de route du projet **PcNETWORK**. Légende : `[x]` terminé, `[ ]` à fa
 
 - [x] `CONTRIBUTING.md`
 - [x] Modèles de tickets (issues) et de pull requests
-- [ ] Vérification automatique des liens Markdown (CI)
-- [ ] Analyse des scripts avec ShellCheck et PSScriptAnalyzer
+- [x] Vérification automatique des liens Markdown internes (CI)
+- [x] Analyse des scripts avec ShellCheck et PSScriptAnalyzer (CI)
 - [ ] Version anglaise de la documentation
-- [ ] Fichier `LICENSE` formel
+- [x] Fichier `LICENSE` formel (MPL-2.0)
 
 ## Idées futures
 
-- [ ] Checklist imprimable d'installation
+- [x] Checklist d'installation avec inventaire du réseau
 - [ ] Glossaire réseau (DHCP, DNS, SMB, VLAN, etc.)
 - [ ] FAQ
 - [ ] Guide pour un petit bureau (plus de 10 postes)

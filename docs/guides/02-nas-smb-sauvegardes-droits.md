@@ -7,7 +7,7 @@
 ## 2. Installation
 1. Installer les disques, créer un RAID (RAID 1 ou 5/6 ; SHR chez Synology). **RAID n'est pas une sauvegarde.**
 2. Système de fichiers : Btrfs ou ZFS (snapshots, intégrité) ou ext4.
-3. IP fixe, nom d'hôte clair (`nas01`), mises à jour automatiques.
+3. Adresse stable par réservation DHCP (ex. `192.168.10.10`), nom d'hôte clair (`NAS-MAISON`), mises à jour automatiques.
 
 ## 3. Structure type
 ```
@@ -27,20 +27,21 @@
 - Linux/ACL : `chmod`, `chown`, `setfacl` ; Windows : onglet Sécurité NTFS + permissions de partage.
 
 ## 5. Accès aux partages
-- Windows : `\\nas01\Commun` ; lecteur réseau persistant.
-- macOS : Finder > Aller > Se connecter au serveur > `smb://nas01/Commun`.
-- Linux : `sudo mount -t cifs //nas01/Commun /mnt/nas -o username=moi,vers=3.0`.
+- Windows : `\\NAS-MAISON\Commun` ; lecteur réseau persistant.
+- macOS : Finder > Aller > Se connecter au serveur > `smb://NAS-MAISON/Commun`.
+- Linux : `sudo mount -t cifs //NAS-MAISON/Commun /mnt/nas -o username=moi,vers=3.0` (le mot de passe est demandé ; ne le mettez jamais en clair dans une commande ou un script).
 
 ## 6. Exemple Samba (Linux)
 ```ini
+[global]
+  server min protocol = SMB3
+
 [Commun]
   path = /srv/commun
   valid users = @famille
   read only = no
   create mask = 0660
   directory mask = 0770
-[global]
-  server min protocol = SMB3
 ```
 `sudo smbpasswd -a utilisateur && sudo systemctl restart smbd`
 

@@ -105,12 +105,13 @@ Accès depuis un autre PC : `\\PC-BUREAU\Partage` ou `\\192.168.10.20\Partage`.
 
 Avec un switch administrable et un routeur compatible, séparez :
 
-| VLAN | Usage |
-|---|---|
-| 10 | PC de confiance |
-| 20 | Serveur / NAS |
-| 30 | Objets connectés et invités |
-| 40 | Caméras, si vous en avez |
+| VLAN | Usage | Sous-réseau d'exemple |
+|---|---|---|
+| 10 | PC de confiance et NAS | `192.168.10.0/24` |
+| 20 | Objets connectés, caméras et imprimantes | `192.168.20.0/24` |
+| 30 | Invités | `192.168.30.0/24` |
+| 40 | Serveurs / laboratoire | `192.168.40.0/24` |
+| 99 | Administration des équipements réseau | `192.168.99.0/24` |
 
 Les objets connectés et les invités ne doivent pas pouvoir atteindre les PC ni le NAS, sauf règle explicite.
 
@@ -150,12 +151,19 @@ Des scripts de diagnostic sont fournis dans `scripts/`.
 
 ## Documentation du projet
 
+- [Sommaire de la documentation](docs/README.md)
+- [Checklist d'installation](docs/checklist-installation.md)
 - [Architecture](docs/architecture.md)
 - [Configuration Windows](docs/configuration-windows.md)
 - [Configuration Linux](docs/configuration-linux.md)
 - [Sécurité](docs/securite.md)
 - [Dépannage](docs/depannage.md)
+- [Guides détaillés](docs/guides/01-partage-imprimante-reseau.md) : imprimante, NAS, VLAN, VPN, sauvegarde 3-2-1, Wi-Fi et macOS
+- [Scripts de diagnostic](scripts/README.md)
+- [Tests des scripts](docs/tests-scripts.md)
+- [Feuille de route](ROADMAP.md) et [journal des modifications](CHANGELOG.md)
+- [Contribuer](.github/CONTRIBUTING.md) et [code de conduite](.github/CODE_OF_CONDUCT.md)
 
 ## Licence
 
-Projet de documentation libre d'utilisation pour un usage personnel ou pédagogique.
+Ce projet est publié sous licence [Mozilla Public License 2.0](LICENSE).

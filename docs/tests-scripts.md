@@ -4,7 +4,8 @@ Cochez chaque case après exécution sur la machine concernée.
 
 | Test | Win 10 | Win 11 | Debian | Ubuntu | macOS |
 |---|---|---|---|---|---|
-| Diagnostic : IP, passerelle, DNS, Internet | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Diagnostic rapide (`check-network`) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Diagnostic complet : IP, passerelle, DNS, Internet | [ ] | [ ] | [ ] | [ ] | [ ] |
 | Détection d'une adresse `169.254.x.x` (câble débranché + DHCP coupé) | [ ] | [ ] | [ ] | [ ] | [ ] |
 | Vitesse négociée affichée | [ ] | [ ] | [ ] | [ ] | [ ] |
 | Ping d'une machine par nom | [ ] | [ ] | [ ] | [ ] | [ ] |

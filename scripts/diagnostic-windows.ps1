@@ -1,11 +1,11 @@
 <#
 .SYNOPSIS
-  Diagnostic réseau PcNETWORK (Windows 10/11). Lecture seule, aucune modification.
+  Diagnostic réseau PcNETWORK (Windows 10/11). Ne modifie pas la configuration ; écrit seulement son rapport dans rapports/.
 .EXAMPLE
   .\diagnostic-windows.ps1 -Hosts PC-BUREAU,NAS-MAISON
 #>
 param(
-    [string]$Gateway = "192.168.10.1",
+    [string]$Gateway,
     [string[]]$Hosts = @(),
     [string]$DnsTestName = "example.com",
     [string]$InternetIP = "1.1.1.1",
@@ -36,10 +36,11 @@ Title "1. Cartes réseau et vitesse négociée"
 $adapters = Get-NetAdapter | Where-Object Status -eq "Up"
 if (-not $adapters) { Ko "Aucune carte réseau active" }
 foreach ($a in $adapters) {
-    $mbps = [math]::Round($a.TransmitLinkSpeed / 1e6)
+    $mbps = if ($a.TransmitLinkSpeed) { [math]::Round($a.TransmitLinkSpeed / 1e6) } else { 0 }
     $line = "{0} ({1}) : {2} Mb/s" -f $a.Name, $a.InterfaceDescription, $mbps
     $isWifi = $a.PhysicalMediaType -match "802.11|Native 802.11"
     if ($isWifi)          { Ok "$line [Wi-Fi]" }
+    elseif ($mbps -le 0)  { Warn "$line : vitesse négociée non disponible" }
     elseif ($mbps -le 100) { Warn "$line : vitesse faible (câble Cat5 ou port 100 Mb/s ?)" }
     else                   { Ok $line }
 }
@@ -60,8 +61,10 @@ foreach ($ip in $ips) {
 
 Title "3. Passerelle"
 $defRoute = Get-NetRoute -DestinationPrefix "0.0.0.0/0" -ErrorAction SilentlyContinue |
-            Sort-Object RouteMetric | Select-Object -First 1
+            Sort-Object RouteMetric, InterfaceMetric | Select-Object -First 1
 if ($defRoute) { Out-Line "Passerelle détectée : $($defRoute.NextHop)" }
+if (-not $Gateway -and $defRoute) { $Gateway = $defRoute.NextHop }
+if (-not $Gateway) { $Gateway = "192.168.10.1" }
 if (Test-Connection -ComputerName $Gateway -Count 2 -Quiet) { Ok "Passerelle $Gateway répond au ping" }
 else { Ko "Passerelle $Gateway injoignable (mauvais sous-réseau ou câble défectueux)" }
 

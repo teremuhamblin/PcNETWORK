@@ -3,12 +3,17 @@
 # 🌐 PcNETWORK
 
 ### Le réseau local simple, rapide et sécurisé — pour la maison et le petit bureau
-
 [![CI](https://github.com/teremuhamblin/PcNETWORK/actions/workflows/ci.yml/badge.svg)](https://github.com/teremuhamblin/PcNETWORK/actions/workflows/ci.yml)
+
+---
+
 [![Licence MPL-2.0](https://img.shields.io/badge/licence-MPL--2.0-blue.svg)](LICENSE)
 [![Documentation en français](https://img.shields.io/badge/docs-fran%C3%A7ais-0055A4.svg)](docs/README.md)
+
 [![PR bienvenues](https://img.shields.io/badge/PR-bienvenues-brightgreen.svg)](.github/CONTRIBUTING.md)
-[![Dernier commit](https://img.shields.io/github/last-commit/teremuhamblin/PcNETWORK?color=7c3aed)](https://github.com/teremuhamblin/PcNETWORK/commits/main)
+[![Dernier commit](https://img.shields.io/github/last-commit/teremuhamblin/PcNETWORK?color=brightgreen)](https://github.com/teremuhamblin/PcNETWORK/commits/main)
+
+---
 
 **[🚀 Démarrage rapide](#-configuration-recommandée-en-résumé)** ·
 **[📚 Documentation](docs/README.md)** ·

@@ -12,7 +12,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Ajouté
 
-- `SECURITY.md`, Dependabot pour les actions GitHub, `.editorconfig` et `.gitattributes`.
+- `.github/SECURITY.md`, Dependabot pour les actions GitHub, `.editorconfig` et `.gitattributes`.
 
 ### Corrigé
 

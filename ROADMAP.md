@@ -58,7 +58,7 @@ Feuille de route du projet **PcNETWORK**. Légende : `[x]` TERMINÉ, `[ ]` À FA
 ## 🚀 Phase 6 : Expérience et design 2026
 
 - [x] Refonte visuelle : badges, émojis, Mermaid, alertes et navigation
-- [x] `SECURITY.md` et Dependabot (actions GitHub à jour automatiquement)
+- [x] `.github/SECURITY.md` et Dependabot (actions GitHub à jour automatiquement)
 - [ ] Captures d'écran des interfaces routeur/NAS les plus courantes
 - [ ] Version imprimable PDF du guide complet
 

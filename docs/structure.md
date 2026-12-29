@@ -14,6 +14,8 @@ PcNETWORK/
 │   │   └── ci.yml
 │   ├── CODE_OF_CONDUCT.md
 │   ├── CONTRIBUTING.md
+│   ├── dependabot.yml
+│   ├── SECURITY.md
 │   └── pull_request_template.md
 ├── assets/
 │   ├── .gitkeep
@@ -78,6 +80,8 @@ PcNETWORK/
 | `CODE_OF_CONDUCT.md` | Règles de comportement de la communauté. |
 | `CONTRIBUTING.md` | Procédure de contribution (branches, commits, relecture). |
 | `pull_request_template.md` | Modèle de description de pull request. |
+| `SECURITY.md` | Politique de sécurité et signalement privé des failles. |
+| `dependabot.yml` | Mises à jour automatiques des actions GitHub. |
 
 ## `assets/` : ressources visuelles
 

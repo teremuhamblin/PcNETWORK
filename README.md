@@ -1,4 +1,5 @@
 # PcNETWORK
+[![CI](https://github.com/teremuhamblin/PcNETWORK/actions/workflows/ci.yml/badge.svg)](https://github.com/teremuhamblin/PcNETWORK/actions/workflows/ci.yml)
 
 Guide pratique et recommandé pour relier plusieurs PC en réseau local (LAN), partager Internet, des fichiers et une imprimante, tout en gardant une configuration simple, rapide et sécurisée.
 

@@ -1,4 +1,5 @@
 # Fichiers systeme et temporaires
+scripts/rapports/
 .DS_Store
 Thumbs.db
 desktop.ini

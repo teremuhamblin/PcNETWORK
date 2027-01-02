@@ -228,3 +228,10 @@ Ce projet est publié sous licence [Mozilla Public License 2.0](LICENSE).
 ⭐ Si ce guide vous a aidé, une étoile sur le dépôt fait toujours plaisir !
 
 </div>
+
+## 🧩 Segmentation et plan d'adressage
+
+- Réserver un VLAN par usage (postes de confiance, invités, objets connectés, administration) et ne router entre VLAN que les flux explicitement nécessaires.
+- Documenter le plan d'adressage : sous-réseau, passerelle, plage DHCP et adresses fixes, hors plage DHCP pour les équipements d'infrastructure.
+- Activer l'isolation des clients sur le SSID invités et vérifier, depuis ce VLAN, qu'aucune ressource interne n'est joignable.
+- Sauvegarder la configuration du routeur et du switch après chaque changement validé, avec la date dans le nom du fichier.
